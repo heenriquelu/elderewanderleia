@@ -55,14 +55,16 @@
       "options": {
         "allowUnit": true,
         "allowPair": true,
+        "notes": true,
         "sizes": "default",
         "finishes": "default",
-        "engraving": "default",
-        "notes": true
+        "engraving": "default"
       },
       "pricing": {
-        "mode": "consult",
-        "label": "Consulte pelo WhatsApp"
+        "mode": "price",
+        "label": "Consulte pelo WhatsApp",
+        "unit": 70,
+        "pair": 140
       }
     },
     {
