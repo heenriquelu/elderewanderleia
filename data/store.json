@@ -18,16 +18,16 @@
       "height": 163
     },
     "commercialInfo": [
-      "Atendimento mediante agendamento (texto de demonstração)",
+      "Atendimento mediante agendamento",
       "Pagamento combinado diretamente com a empresa"
     ]
   },
   "contact": {
-    "whatsapp": "5500000000000",
-    "whatsappDisplay": "(00) 00000-0000 — demonstração",
-    "whatsappDemo": true,
-    "instagram": "@instagram_demonstracao",
-    "instagramUrl": "https://www.instagram.com/",
+    "whatsapp": "5531973409904",
+    "whatsappDisplay": "(31) 97340-9904",
+    "whatsappDemo": false,
+    "instagram": "@elder_e_wanderleia",
+    "instagramUrl": "https://www.instagram.com/elder_e_wanderleia",
     "email": ""
   },
   "address": {
@@ -74,8 +74,8 @@
     "eyebrow": "Sobre nós",
     "title": "Tradição artesanal em cada detalhe",
     "paragraphs": [
-      "[Texto provisório] Aqui será apresentada a história da Elder & Wanderléia Alianças. O texto definitivo será fornecido pela empresa.",
-      "[Texto provisório] Especialidade na fabricação de anéis e alianças a partir de moedas antigas, com trabalho manual e atenção a cada etapa."
+      "Aqui será apresentada a história da Elder & Wanderléia Alianças. O texto definitivo será fornecido pela empresa.",
+      "Especialidade na fabricação de anéis e alianças a partir de moedas antigas, com trabalho manual e atenção a cada etapa."
     ],
     "image": {
       "src": "assets/images/about/demo-sobre.webp",
@@ -87,19 +87,19 @@
     "process": [
       {
         "title": "Seleção da moeda",
-        "text": "[Provisório] Escolha da moeda antiga que dará origem à peça."
+        "text": "Escolha da moeda antiga que dará origem à peça."
       },
       {
         "title": "Modelagem",
-        "text": "[Provisório] A moeda é trabalhada artesanalmente até ganhar a forma do anel."
+        "text": "A moeda é trabalhada artesanalmente até ganhar a forma do anel."
       },
       {
         "title": "Acabamento",
-        "text": "[Provisório] Polimento ou envelhecimento, conforme o acabamento escolhido."
+        "text": "Polimento ou envelhecimento, conforme o acabamento escolhido."
       },
       {
         "title": "Personalização",
-        "text": "[Provisório] Gravação e ajustes finais, de acordo com o pedido."
+        "text": "Gravação e ajustes finais, de acordo com o pedido."
       }
     ],
     "processImage": {
@@ -110,10 +110,10 @@
       "credit": "Foto ilustrativa: jumpinjimmyjava / Flickr — CC BY 2.0"
     },
     "differentials": [
-      "[Provisório] Peças feitas à mão",
-      "[Provisório] Moedas antigas selecionadas",
-      "[Provisório] Personalização de numeração, acabamento e gravação",
-      "[Provisório] Atendimento direto pelo WhatsApp"
+      "Peças feitas à mão",
+      "Moedas antigas selecionadas",
+      "Personalização de numeração, acabamento e gravação",
+      "Atendimento direto pelo WhatsApp"
     ]
   },
   "howTo": {
