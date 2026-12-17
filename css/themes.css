@@ -1,0 +1,76 @@
+/* =========================================================================
+   TEMAS — tokens de cor para escuro (padrão) e claro
+   O dourado de TEXTO no tema claro é mais escuro para manter contraste AA.
+   ========================================================================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0c0a;
+  --bg-alt: #13110e;
+  --surface: #191712;
+  --surface-2: #211e18;
+  --surface-raised: #1d1a15;
+  --text: #f2ede3;
+  --text-muted: #b2aa9b;
+  --text-soft: #8d8576;
+  --gold: #c9a45c;
+  --gold-strong: #e0be77;
+  --gold-text: #d4b06a;
+  --on-gold: #14110b;
+  --line: rgba(201, 164, 92, 0.22);
+  --line-strong: rgba(201, 164, 92, 0.45);
+  --line-neutral: rgba(242, 237, 227, 0.1);
+  --overlay: rgba(6, 5, 4, 0.72);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(13, 12, 10, 0.82);
+  --success: #7cc49a;
+  --danger: #e58a7d;
+  --warn: #e7c06e;
+  --badge-ok-bg: rgba(124, 196, 154, 0.14);
+  --badge-ok-text: #9ad7b2;
+  --badge-demand-bg: rgba(201, 164, 92, 0.16);
+  --badge-demand-text: #e0be77;
+  --badge-off-bg: rgba(229, 138, 125, 0.15);
+  --badge-off-text: #f0a497;
+  --img-bg: #1f1c17;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf7f1;
+  --bg-alt: #f2ede3;
+  --surface: #ffffff;
+  --surface-2: #f6f2ea;
+  --surface-raised: #ffffff;
+  --text: #1a1712;
+  --text-muted: #5b5449;
+  --text-soft: #7a7266;
+  --gold: #a9853f;
+  --gold-strong: #8a6a2e;
+  --gold-text: #7d5f27;
+  --on-gold: #ffffff;
+  --line: rgba(138, 106, 46, 0.24);
+  --line-strong: rgba(138, 106, 46, 0.5);
+  --line-neutral: rgba(26, 23, 18, 0.1);
+  --overlay: rgba(26, 23, 18, 0.55);
+  --shadow: 0 18px 50px rgba(60, 45, 20, 0.16);
+  --shadow-soft: 0 6px 20px rgba(60, 45, 20, 0.1);
+  --header-bg: rgba(250, 247, 241, 0.86);
+  --success: #2f7d52;
+  --danger: #b4432f;
+  --warn: #8a5d00;
+  --badge-ok-bg: rgba(47, 125, 82, 0.1);
+  --badge-ok-text: #276b45;
+  --badge-demand-bg: rgba(138, 106, 46, 0.12);
+  --badge-demand-text: #6e521f;
+  --badge-off-bg: rgba(180, 67, 47, 0.1);
+  --badge-off-text: #9c3826;
+  --img-bg: #ece6da;
+}
+
+/* O botão principal usa dourado sólido em ambos os temas */
+[data-theme="light"] .btn--primary {
+  --btn-bg: #8a6a2e;
+  --btn-bg-hover: #745823;
+}

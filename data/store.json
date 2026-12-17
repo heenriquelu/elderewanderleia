@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "_aviso": "DADOS DE DEMONSTRAÇÃO: endereço, horários, WhatsApp e Instagram são fictícios. Substitua pelo painel (#admin).",
+  "company": {
+    "name": "Elder & Wanderléia Alianças",
+    "tagline": "Alianças e anéis de moedas antigas",
+    "logo": {
+      "src": "assets/logo/logo-horizontal.webp",
+      "alt": "Elder & Wanderléia Alianças",
+      "width": 700,
+      "height": 163
+    },
+    "logoDark": {
+      "src": "assets/logo/logo-horizontal.webp",
+      "alt": "Elder & Wanderléia Alianças",
+      "width": 700,
+      "height": 163
+    },
+    "commercialInfo": [
+      "Atendimento mediante agendamento (texto de demonstração)",
+      "Pagamento combinado diretamente com a empresa"
+    ]
+  },
+  "contact": {
+    "whatsapp": "5500000000000",
+    "whatsappDisplay": "(00) 00000-0000 — demonstração",
+    "whatsappDemo": true,
+    "instagram": "@instagram_demonstracao",
+    "instagramUrl": "https://www.instagram.com/",
+    "email": ""
+  },
+  "address": {
+    "demo": true,
+    "street": "Rua Exemplo, 000 — endereço fictício",
+    "district": "Bairro Demonstração",
+    "city": "Cidade",
+    "state": "UF",
+    "zip": "00000-000",
+    "complement": "",
+    "mapsUrl": "https://www.google.com/maps",
+    "note": "Endereço fictício para demonstração. Será substituído pelo endereço real."
+  },
+  "hours": [
+    {
+      "days": "Segunda a sexta",
+      "hours": "09h às 18h (fictício)"
+    },
+    {
+      "days": "Sábado",
+      "hours": "09h às 13h (fictício)"
+    },
+    {
+      "days": "Domingo e feriados",
+      "hours": "Fechado (fictício)"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Alianças e anéis de moedas antigas",
+    "title": "Histórias cunhadas em metal, transformadas em alianças.",
+    "subtitle": "Texto de demonstração: cada peça é produzida artesanalmente a partir de moedas antigas. Escolha, personalize e envie seu pedido pelo WhatsApp.",
+    "image": {
+      "src": "assets/images/hero/demo-hero.webp",
+      "alt": "Anel artesanal feito de moeda antiga (foto ilustrativa)",
+      "width": 1023,
+      "height": 1024,
+      "credit": "Foto ilustrativa: jumpinjimmyjava / Flickr — CC BY 2.0"
+    },
+    "ctaCatalog": "Ver catálogo",
+    "ctaWhatsApp": "Falar no WhatsApp",
+    "ctaStore": "Conheça nossa loja"
+  },
+  "about": {
+    "eyebrow": "Sobre nós",
+    "title": "Tradição artesanal em cada detalhe",
+    "paragraphs": [
+      "[Texto provisório] Aqui será apresentada a história da Elder & Wanderléia Alianças. O texto definitivo será fornecido pela empresa.",
+      "[Texto provisório] Especialidade na fabricação de anéis e alianças a partir de moedas antigas, com trabalho manual e atenção a cada etapa."
+    ],
+    "image": {
+      "src": "assets/images/about/demo-sobre.webp",
+      "alt": "Par de alianças sobre mesa de madeira (foto ilustrativa)",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Foto ilustrativa: Wikimedia Commons — domínio público (CC0)"
+    },
+    "process": [
+      {
+        "title": "Seleção da moeda",
+        "text": "[Provisório] Escolha da moeda antiga que dará origem à peça."
+      },
+      {
+        "title": "Modelagem",
+        "text": "[Provisório] A moeda é trabalhada artesanalmente até ganhar a forma do anel."
+      },
+      {
+        "title": "Acabamento",
+        "text": "[Provisório] Polimento ou envelhecimento, conforme o acabamento escolhido."
+      },
+      {
+        "title": "Personalização",
+        "text": "[Provisório] Gravação e ajustes finais, de acordo com o pedido."
+      }
+    ],
+    "processImage": {
+      "src": "assets/images/about/demo-processo.webp",
+      "alt": "Anel de moeda em processo de acabamento (foto ilustrativa)",
+      "width": 1023,
+      "height": 1024,
+      "credit": "Foto ilustrativa: jumpinjimmyjava / Flickr — CC BY 2.0"
+    },
+    "differentials": [
+      "[Provisório] Peças feitas à mão",
+      "[Provisório] Moedas antigas selecionadas",
+      "[Provisório] Personalização de numeração, acabamento e gravação",
+      "[Provisório] Atendimento direto pelo WhatsApp"
+    ]
+  },
+  "howTo": {
+    "eyebrow": "Como funciona",
+    "title": "Do catálogo ao seu WhatsApp, em cinco passos",
+    "steps": [
+      {
+        "title": "Escolha seu produto",
+        "text": "Explore o catálogo, conheça as categorias e selecione os produtos desejados."
+      },
+      {
+        "title": "Personalize",
+        "text": "Escolha o tamanho, quantidade, acabamento e gravação, conforme as opções disponíveis para cada produto."
+      },
+      {
+        "title": "Adicione ao carrinho",
+        "text": "Adicione quantos produtos desejar e continue navegando pelo catálogo."
+      },
+      {
+        "title": "Revise seu pedido",
+        "text": "Confira todos os produtos e suas respectivas personalizações."
+      },
+      {
+        "title": "Envie pelo WhatsApp",
+        "text": "Finalize sua solicitação. O WhatsApp será aberto com uma mensagem contendo todos os detalhes do pedido."
+      }
+    ]
+  },
+  "paymentNotice": "IMPORTANTE: Nenhum pagamento é realizado através deste site. Aqui você escolhe e personaliza seus produtos. Ao finalizar, seu pedido será encaminhado pelo WhatsApp para atendimento, confirmação de disponibilidade, esclarecimento de dúvidas e orçamento. O pagamento será combinado diretamente com a empresa.",
+  "physicalStore": {
+    "eyebrow": "Loja física",
+    "title": "Venha nos visitar",
+    "description": "[Texto provisório] Descrição do espaço físico da loja. As fotos e o texto definitivos serão fornecidos pela empresa.",
+    "images": [
+      {
+        "src": "assets/images/store/loja-placeholder-1.svg",
+        "alt": "Espaço reservado para foto da fachada da loja",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "assets/images/store/loja-placeholder-2.svg",
+        "alt": "Espaço reservado para foto do interior da loja",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "src": "assets/images/store/loja-placeholder-3.svg",
+        "alt": "Espaço reservado para foto do balcão de atendimento",
+        "width": 900,
+        "height": 900
+      }
+    ]
+  },
+  "ringSize": {
+    "enabled": true,
+    "eyebrow": "Numeração",
+    "title": "Como descobrir a numeração do seu dedo",
+    "intro": "Escolha a forma mais prática para você. Se ficar em dúvida, fale com a gente pelo WhatsApp antes de fechar o pedido.",
+    "inStore": {
+      "title": "Na nossa loja",
+      "text": "Venha até a loja e tiramos a sua medida pessoalmente, com medidor de anéis. É rápido e é a forma mais precisa."
+    },
+    "jeweler": {
+      "title": "Em uma joalheria de sua confiança",
+      "text": "Qualquer joalheria pode medir o seu dedo com um medidor de anéis. Peça a numeração no padrão brasileiro e informe no pedido."
+    },
+    "manual": {
+      "title": "Medindo em casa, passo a passo",
+      "intro": "Sem medidor? Dá para ter uma boa referência com uma tira de papel.",
+      "video": {
+        "url": "",
+        "title": "Como medir o dedo em casa"
+      },
+      "steps": [
+        {
+          "title": "Separe o material",
+          "text": "Uma tira fina de papel (ou um barbante), uma caneta e uma régua.",
+          "image": null
+        },
+        {
+          "title": "Envolva o dedo",
+          "text": "Passe a tira na base do dedo, onde a aliança vai ficar, sem apertar e sem deixar folgada.",
+          "image": null
+        },
+        {
+          "title": "Marque o encontro",
+          "text": "Marque com a caneta o ponto exato em que o papel se encontra.",
+          "image": null
+        },
+        {
+          "title": "Meça na régua",
+          "text": "Estique a tira sobre a régua e anote o comprimento em milímetros.",
+          "image": null
+        },
+        {
+          "title": "Envie a medida",
+          "text": "Informe a medida em milímetros nas observações do pedido ou pelo WhatsApp. Nós confirmamos a numeração com você.",
+          "image": null
+        }
+      ],
+      "note": "Dica: meça no fim do dia, quando os dedos costumam estar um pouco mais inchados, e confira se a medida passa pela junta do dedo. A medição caseira é uma referência — a numeração é confirmada no atendimento."
+    }
+  },
+  "testimonialsSection": {
+    "eyebrow": "Depoimentos",
+    "title": "Quem já escolheu a sua",
+    "intro": "Os depoimentos abaixo são EXEMPLOS ilustrativos, não reais. Serão substituídos por prints autênticos de clientes."
+  },
+  "faq": {
+    "enabled": true,
+    "demo": true,
+    "eyebrow": "Dúvidas",
+    "title": "Perguntas frequentes",
+    "intro": "Respostas para as dúvidas mais comuns. Não encontrou a sua? Fale com a gente pelo WhatsApp.",
+    "items": [
+      {
+        "question": "O anel descasca?",
+        "answer": "Texto provisório — a empresa deve revisar: explique se a peça é feita da própria moeda, sem banho (e por isso não há camada para descascar), ou se recebe algum banho ou verniz e como ele se comporta com o uso."
+      },
+      {
+        "question": "Enferruja ou escurece com o tempo?",
+        "answer": "Texto provisório — a empresa deve revisar: explique de qual metal são as moedas usadas, se a peça pode escurecer (oxidar) com o tempo, com o suor ou com produtos químicos, e se isso é reversível."
+      },
+      {
+        "question": "Como limpar e conservar?",
+        "answer": "Texto provisório — a empresa deve revisar: indique como limpar (por exemplo, pano macio, água e sabão neutro), o que evitar (produtos abrasivos, cloro, perfume) e como guardar a peça."
+      },
+      {
+        "question": "A aliança dura para sempre?",
+        "answer": "Texto provisório — a empresa deve revisar: explique a durabilidade esperada, o desgaste natural do uso diário e os cuidados que ajudam a peça a durar mais."
+      },
+      {
+        "question": "Tem garantia?",
+        "answer": "Texto provisório — a empresa deve revisar: informe se há garantia, o prazo, o que ela cobre e como acioná-la."
+      },
+      {
+        "question": "Posso ajustar a numeração depois?",
+        "answer": "Texto provisório — a empresa deve revisar: informe se é possível ajustar o tamanho, em quais casos e se há custo."
+      },
+      {
+        "question": "Qual o prazo para ficar pronto?",
+        "answer": "Texto provisório — a empresa deve revisar: informe o prazo médio de produção e de entrega ou retirada."
+      }
+    ]
+  },
+  "seo": {
+    "title": "Elder & Wanderléia Alianças — Alianças e anéis de moedas antigas",
+    "description": "Catálogo de alianças e anéis artesanais feitos a partir de moedas antigas. Escolha, personalize e envie seu pedido pelo WhatsApp.",
+    "siteUrl": "https://heenriquelu.github.io/elderewanderleia/",
+    "ogImage": {
+      "src": "assets/images/og-image.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "settings": {
+    "currency": "BRL",
+    "themeMode": "system",
+    "whatsappGreeting": "Olá! Montei um pedido pelo site e gostaria de um orçamento:",
+    "noPriceLabel": "Consulte pelo WhatsApp",
+    "askCustomerName": true,
+    "catalogView": "grid"
+  },
+  "productDefaults": {
+    "sizes": [
+      {
+        "size": "10",
+        "add": null
+      },
+      {
+        "size": "11",
+        "add": null
+      },
+      {
+        "size": "12",
+        "add": null
+      },
+      {
+        "size": "13",
+        "add": null
+      },
+      {
+        "size": "14",
+        "add": null
+      },
+      {
+        "size": "15",
+        "add": null
+      },
+      {
+        "size": "16",
+        "add": null
+      },
+      {
+        "size": "17",
+        "add": null
+      },
+      {
+        "size": "18",
+        "add": null
+      },
+      {
+        "size": "19",
+        "add": null
+      },
+      {
+        "size": "20",
+        "add": null
+      },
+      {
+        "size": "21",
+        "add": null
+      },
+      {
+        "size": "22",
+        "add": null
+      },
+      {
+        "size": "23",
+        "add": null
+      },
+      {
+        "size": "24",
+        "add": null
+      },
+      {
+        "size": "25",
+        "add": null
+      },
+      {
+        "size": "26",
+        "add": null
+      },
+      {
+        "size": "27",
+        "add": null
+      },
+      {
+        "size": "28",
+        "add": null
+      },
+      {
+        "size": "29",
+        "add": null
+      },
+      {
+        "size": "30",
+        "add": null
+      },
+      {
+        "size": "31",
+        "add": null
+      },
+      {
+        "size": "32",
+        "add": null
+      },
+      {
+        "size": "33",
+        "add": null
+      },
+      {
+        "size": "34",
+        "add": null
+      },
+      {
+        "size": "35",
+        "add": null
+      }
+    ],
+    "sizesAddPer": "unit",
+    "allowUnknownSize": true,
+    "finishes": [
+      {
+        "id": "polido",
+        "label": "Polido (brilho)",
+        "description": "",
+        "add": null,
+        "per": "unit"
+      },
+      {
+        "id": "acetinado",
+        "label": "Acetinado (fosco)",
+        "description": "",
+        "add": null,
+        "per": "unit"
+      },
+      {
+        "id": "envelhecido",
+        "label": "Envelhecido",
+        "description": "",
+        "add": null,
+        "per": "unit"
+      }
+    ],
+    "engraving": {
+      "enabled": true,
+      "maxLength": 20,
+      "perPiece": true,
+      "price": null,
+      "pricePer": "unit"
+    }
+  }
+}

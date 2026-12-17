@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elder &amp; Wanderléia Alianças — Alianças e anéis de moedas antigas</title>
+  <meta name="description" content="Catálogo de alianças e anéis artesanais feitos a partir de moedas antigas. Escolha, personalize e envie seu pedido pelo WhatsApp.">
+  <meta name="theme-color" content="#0D0C0A">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Open Graph (compartilhamento). URLs absolutas exigidas pelas redes sociais:
+       atualize se o endereço do site mudar. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Elder &amp; Wanderléia Alianças">
+  <meta property="og:title" content="Elder &amp; Wanderléia Alianças — Alianças e anéis de moedas antigas">
+  <meta property="og:description" content="Catálogo de alianças e anéis artesanais feitos a partir de moedas antigas. Escolha, personalize e envie seu pedido pelo WhatsApp.">
+  <meta property="og:url" content="https://heenriquelu.github.io/elderewanderleia/">
+  <meta property="og:image" content="https://heenriquelu.github.io/elderewanderleia/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://heenriquelu.github.io/elderewanderleia/">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Aplica o tema antes de desenhar a página (evita "piscar") -->
+  <script>
+    (function () {
+      /* Tema padrão do site: 'system' (segue o aparelho), 'dark' ou 'light'.
+         O painel atualiza esta linha ao publicar. O visitante pode trocar
+         pelo botão do topo; a escolha dele fica salva e tem prioridade. */
+      var mode = 'system'; /* EW_THEME_MODE */
+      var d = document.documentElement, t = null;
+      try {
+        t = localStorage.getItem('ew.theme');
+        if (t !== 'light' && t !== 'dark') {
+          var m = localStorage.getItem('ew.themeMode') || mode;
+          if (m === 'light' || m === 'dark') t = m;
+          else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+          else t = 'dark';
+        }
+      } catch (e) { t = mode === 'light' ? 'light' : 'dark'; }
+      d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link rel="preload" as="image" href="assets/logo/logo-horizontal.webp">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="#inicio" aria-label="Elder &amp; Wanderléia Alianças — voltar ao início">
+        <img class="logo__img" src="assets/logo/logo-horizontal.webp" alt="Elder &amp; Wanderléia Alianças" width="700" height="163">
+      </a>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema"></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="inicio" class="hero" aria-label="Apresentação">
+      <div class="container hero__inner" data-render="hero">
+        <div class="hero__content">
+          <p class="eyebrow">Alianças e anéis de moedas antigas</p>
+          <h1 class="hero__title">Elder &amp; Wanderléia Alianças</h1>
+          <a class="btn btn--primary btn--lg" href="#catalogo">Ver catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section section--alt" aria-labelledby="sobre-title">
+      <div class="container reveal" data-render="about"><h2 id="sobre-title" class="section__title">Sobre nós</h2></div>
+    </section>
+
+    <section id="como-funciona" class="section" aria-labelledby="como-title">
+      <div class="container reveal" data-render="howto"><h2 id="como-title" class="section__title">Como funciona</h2></div>
+    </section>
+
+    <section id="catalogo" class="section section--alt catalog" aria-labelledby="catalogo-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Catálogo</p>
+          <h2 class="section__title" id="catalogo-title">Escolha a sua peça</h2>
+          <p class="section__intro">Navegue pelas categorias, veja os detalhes e personalize cada peça antes de adicionar ao pedido.</p>
+        </header>
+        <div data-render="catalog">
+          <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando catálogo…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="medidas" class="section" aria-labelledby="medidas-title">
+      <div class="container reveal" data-render="sizing"><h2 id="medidas-title" class="section__title">Como descobrir sua numeração</h2></div>
+    </section>
+
+    <section id="loja" class="section section--alt" aria-labelledby="loja-title">
+      <div class="container reveal" data-render="store"><h2 id="loja-title" class="section__title">Loja física</h2></div>
+    </section>
+
+    <section id="depoimentos" class="section" aria-labelledby="depoimentos-title">
+      <div class="container reveal" data-render="testimonials"><h2 id="depoimentos-title" class="section__title">Depoimentos</h2></div>
+    </section>
+
+    <section id="duvidas" class="section section--alt" aria-labelledby="duvidas-title">
+      <div class="container reveal" data-render="faq"><h2 id="duvidas-title" class="section__title">Dúvidas frequentes</h2></div>
+    </section>
+
+    <section id="contato" class="section" aria-labelledby="contato-title">
+      <div class="container reveal" data-render="contact"><h2 id="contato-title" class="section__title">Contato</h2></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-render="footer"></footer>
+
+  <noscript>
+    <div class="noscript">Para ver o catálogo e montar seu pedido, ative o JavaScript do navegador.</div>
+  </noscript>
+</body>
+</html>

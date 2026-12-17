@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "testimonials": [
+    { "id": "exemplo-1", "demo": true, "active": true, "order": 1, "title": "Exemplo de depoimento", "description": "Imagem ilustrativa — não é um depoimento real.", "image": { "src": "assets/images/testimonials/exemplo-depoimento-1.svg", "alt": "Exemplo ilustrativo de print de conversa (não real)", "width": 600, "height": 900 } },
+    { "id": "exemplo-2", "demo": true, "active": true, "order": 2, "title": "Exemplo de avaliação", "description": "Imagem ilustrativa — não é um depoimento real.", "image": { "src": "assets/images/testimonials/exemplo-depoimento-2.svg", "alt": "Exemplo ilustrativo de print de avaliação (não real)", "width": 600, "height": 760 } },
+    { "id": "exemplo-3", "demo": true, "active": true, "order": 3, "title": "Exemplo de depoimento", "description": "Imagem ilustrativa — não é um depoimento real.", "image": { "src": "assets/images/testimonials/exemplo-depoimento-3.svg", "alt": "Exemplo ilustrativo de print de conversa (não real)", "width": 600, "height": 1000 } }
+  ]
+}
