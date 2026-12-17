@@ -32,23 +32,23 @@
   },
   "address": {
     "demo": true,
-    "street": "Rua Exemplo, 000 — endereço fictício",
-    "district": "Bairro Demonstração",
-    "city": "Cidade",
-    "state": "UF",
-    "zip": "00000-000",
+    "street": "Av. Orquídea - Número 308",
+    "district": "Bom Jardim",
+    "city": "Ipatinga",
+    "state": "MG",
+    "zip": "5162-290",
     "complement": "",
-    "mapsUrl": "https://www.google.com/maps",
-    "note": "Endereço fictício para demonstração. Será substituído pelo endereço real."
+    "mapsUrl": "https://maps.app.goo.gl/4rFptieT2EmigL8y5",
+    "note": ""
   },
   "hours": [
     {
       "days": "Segunda a sexta",
-      "hours": "09h às 18h (fictício)"
+      "hours": "08h às 17h"
     },
     {
       "days": "Sábado",
-      "hours": "09h às 13h (fictício)"
+      "hours": "08h às 12h"
     },
     {
       "days": "Domingo e feriados",
