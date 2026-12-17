@@ -19,6 +19,10 @@ export function typeLabel(type) {
   return type === 'pair' ? 'Par de alianças' : 'Unidade';
 }
 
+export function widthLabel(width) {
+  return width ? `${width} mm` : '—';
+}
+
 export function finishLabel(product, finishId) {
   if (!finishId) return '';
   return product?.options.finishes.find((f) => f.id === finishId)?.label || finishId;
@@ -47,6 +51,9 @@ export const isPriced = (product) => product?.pricing.mode === 'price' &&
 export function sizeAdd(product, size) {
   return product.options.sizes.find((s) => s.size === size)?.add || 0;
 }
+export function widthAdd(product, width) {
+  return product.options.widths.find((w) => w.width === width)?.add || 0;
+}
 export function findFinish(product, finishId) {
   return product.options.finishes.find((f) => f.id === finishId);
 }
@@ -67,6 +74,7 @@ export function itemUnitPrice(item, product) {
   const engraved = o.engraving.enabled ? item.pieces.filter((pc) => pc.engrave && pc.engraving).length : 0;
   return base
     + charge(item.pieces.map((pc) => sizeAdd(product, pc.size)), o.sizesAddPer)
+    + (o.widths.length ? charge(item.pieces.map((pc) => widthAdd(product, pc.width)), o.widthsAddPer) : 0)
     + charge(item.pieces.map(() => finish?.add || 0), finish?.per)
     + charge(Array(engraved).fill(o.engraving.price), o.engraving.pricePer);
 }
@@ -92,9 +100,10 @@ export function priceDisplay(product, settings) {
   if (!isPriced(product)) return { text: fallback, value: false };
   const o = product.options;
   const minSize = o.sizes.length ? Math.min(...o.sizes.map((x) => x.add || 0)) : 0;
+  const minWidth = o.widths.length ? Math.min(...o.widths.map((x) => x.add || 0)) : 0;
   const finishCost = (pieces) => (o.finishes.length ? Math.min(...o.finishes.map((f) => (f.add || 0) * (f.per === 'pair' ? 1 : pieces))) : 0);
-  const extras = (pieces) => minSize * (o.sizesAddPer === 'pair' ? 1 : pieces) + finishCost(pieces);
-  const hasVariation = o.sizes.some((s) => s.add > 0) || o.finishes.some((f) => f.add > 0) || (o.engraving.enabled && o.engraving.price > 0);
+  const extras = (pieces) => minSize * (o.sizesAddPer === 'pair' ? 1 : pieces) + minWidth * (o.widthsAddPer === 'pair' ? 1 : pieces) + finishCost(pieces);
+  const hasVariation = o.sizes.some((s) => s.add > 0) || o.widths.some((w) => w.add > 0) || o.finishes.some((f) => f.add > 0) || (o.engraving.enabled && o.engraving.price > 0);
   const options = [];
   if (o.allowUnit && typeof p.unit === 'number') options.push({ v: p.unit + extras(1), t: 'un.' });
   if (o.allowPair && basePrice(p, 'pair') !== null) options.push({ v: basePrice(p, 'pair') + extras(2), t: 'o par' });
@@ -126,6 +135,9 @@ export function describeItem(item, product) {
   item.pieces.forEach((pc, i) => {
     const prefix = item.pieces.length > 1 ? `Peça ${i + 1}` : 'Numeração';
     lines.push({ label: prefix, value: sizeLabel(pc.size), piece: true });
+    if (product?.options.widths.length || pc.width) {
+      lines.push({ label: item.pieces.length > 1 ? `Largura peça ${i + 1}` : 'Largura', value: widthLabel(pc.width) });
+    }
     if (product?.options.engraving.enabled && !(shared && i > 0)) {
       const label = item.pieces.length > 1 ? (shared ? 'Gravação (nas duas peças)' : `Gravação peça ${i + 1}`) : 'Gravação';
       lines.push({ label, value: pc.engrave && pc.engraving ? `“${pc.engraving}”` : 'Sem gravação' });

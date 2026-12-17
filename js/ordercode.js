@@ -42,7 +42,7 @@ function fromB64url(str) {
   return Uint8Array.from(s, (c) => c.charCodeAt(0));
 }
 
-/* Formato compacto: cada item = [id, 'u'|'p', qtd, acabamento, [[aro, gravação]…], gravaçãoÚnica] */
+/* Formato compacto: cada item = [id, 'u'|'p', qtd, acabamento, [[aro, gravação, largura]…], gravaçãoÚnica] */
 function pack(items, total, customerName) {
   return {
     v: 1,
@@ -54,7 +54,7 @@ function pack(items, total, customerName) {
       it.type === 'pair' ? 'p' : 'u',
       it.quantity,
       it.finish || '',
-      it.pieces.map((pc) => [pc.size, pc.engrave && pc.engraving ? pc.engraving : '']),
+      it.pieces.map((pc) => [pc.size, pc.engrave && pc.engraving ? pc.engraving : '', pc.width || '']),
       it.engravingShared ? 1 : 0,
     ]),
   };
@@ -70,7 +70,7 @@ function unpack(p) {
       type: type === 'p' ? 'pair' : 'unit',
       quantity,
       finish,
-      pieces: pieces.map(([size, engraving]) => ({ size, engrave: !!engraving, engraving })),
+      pieces: pieces.map(([size, engraving, width]) => ({ size, width: width || '', engrave: !!engraving, engraving })),
       engravingShared: !!shared,
     })),
   };

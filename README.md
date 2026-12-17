@@ -213,10 +213,17 @@ vira o link `#produto-<id>`) e ajuste:
 | `images` | lista de fotos. A primeira é a principal. Informe `width` e `height` |
 | `options.allowUnit` / `allowPair` | permite unidade e/ou par |
 | `options.sizes` | `"default"` (usa o padrão) ou `{ "mode": "custom", "list": [{ "size": "14", "add": null }], "allowUnknownSize": true }` |
+| `options.widths` | largura em mm. Ausente ou `{ "mode": "none" }` = não exibe. `"default"` usa o padrão. `{ "mode": "custom", "list": [{ "width": "4", "add": null }], "addPer": "unit" }` |
 | `options.finishes` | `"default"`, `{ "mode": "none" }` ou `{ "mode": "custom", "list": [{ "id": "polido", "label": "Polido", "add": 30 }] }` |
 | `options.engraving` | `"default"`, `{ "mode": "none" }` ou `{ "mode": "custom", "enabled": true, "maxLength": 20, "perPiece": true, "price": 15 }` |
 | `pricing` | `{ "mode": "consult", "label": "" }` (sem preço) ou `{ "mode": "price", "unit": 300, "pair": 550 }` |
 | `active`, `featured`, `demo` | ativo no site, destaque, selo "Demonstração" |
+
+**Largura (mm):** funciona como a numeração. Cada aliança do par tem a sua largura, cada
+largura pode ter acréscimo (por unidade ou por par) e o padrão fica em
+`productDefaults.widths`. Por ser opcional, o campo só aparece nos produtos em que
+**"Exibir o campo Largura"** estiver ligado no cadastro. A largura escolhida vai na mensagem
+do WhatsApp ("Largura peça 1: 4 mm") e aparece na página de conferência.
 
 **Padrões dos produtos** (`store.json → productDefaults`, ou **Painel → Padrões dos produtos**):
 numerações, acabamentos e gravação usados por todo produto marcado como `"default"`. Mudar o

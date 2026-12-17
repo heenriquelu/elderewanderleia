@@ -387,6 +387,8 @@
     ],
     "sizesAddPer": "unit",
     "allowUnknownSize": true,
+    "widths": [],
+    "widthsAddPer": "unit",
     "finishes": [
       {
         "id": "polido",

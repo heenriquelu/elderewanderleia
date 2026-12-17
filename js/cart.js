@@ -36,6 +36,7 @@ function sanitize(raw) {
       finish: typeof it.finish === 'string' ? it.finish : '',
       pieces: pieces.map((p) => ({
         size: typeof p?.size === 'string' ? p.size : '',
+        width: typeof p?.width === 'string' ? p.width : '',
         engrave: !!p?.engrave,
         engraving: typeof p?.engraving === 'string' ? p.engraving.slice(0, 200) : '',
       })),
@@ -283,6 +284,7 @@ function validateCart() {
   for (const it of items) {
     const p = ctx.productsById.get(it.productId);
     if (it.pieces.some((pc) => !pc.size)) return `Falta a numeração em “${p.name}”. Use “Editar” para completar.`;
+    if (p.options.widths.length && it.pieces.some((pc) => !p.options.widths.some((w) => w.width === pc.width))) return `Falta a largura em “${p.name}”. Use “Editar” para completar.`;
     if (p.options.finishes.length && !it.finish) return `Falta o acabamento em “${p.name}”. Use “Editar” para completar.`;
   }
   return null;

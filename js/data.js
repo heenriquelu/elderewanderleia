@@ -161,6 +161,11 @@ function normalizeSizeList(list) {
     .map((x) => (typeof x === 'object' && x ? { size: str(String(x.size ?? '')).trim(), add: money(x.add) } : { size: String(x ?? '').trim(), add: 0 }))
     .filter((x) => x.size);
 }
+function normalizeWidthList(list) {
+  return arr(list)
+    .map((x) => (typeof x === 'object' && x ? { width: String(x.width ?? '').trim(), add: money(x.add) } : { width: String(x ?? '').trim(), add: 0 }))
+    .filter((x) => x.width);
+}
 function normalizeFinishList(list) {
   return arr(list)
     .filter((f) => f && (f.id || f.label))
@@ -182,6 +187,8 @@ export function normalizeProductDefaults(d = {}) {
     sizes: normalizeSizeList(d.sizes),
     sizesAddPer: per(d.sizesAddPer),
     allowUnknownSize: bool(d.allowUnknownSize, true),
+    widths: normalizeWidthList(d.widths),
+    widthsAddPer: per(d.widthsAddPer),
     finishes: normalizeFinishList(d.finishes),
     engraving: normalizeEngraving({ enabled: true, ...(d.engraving || {}) }),
   };
@@ -199,6 +206,8 @@ function resolveOptions(o, defs) {
   const sizesMode = optionMode(o.sizes);
   const finishMode = optionMode(o.finishes, { allowNone: true });
   const engMode = optionMode(o.engraving, { allowNone: true });
+  // largura (mm): opcional — sem configuração = não exibe
+  const widthMode = o.widths === undefined || o.widths === null ? 'none' : optionMode(o.widths, { allowNone: true });
   const sizesCustom = Array.isArray(o.sizes) ? { list: o.sizes, allowUnknownSize: o.allowUnknownSize } : (o.sizes || {});
   const finishCustom = Array.isArray(o.finishes) ? o.finishes : o.finishes?.list;
   return {
@@ -207,10 +216,12 @@ function resolveOptions(o, defs) {
     sizes: sizesMode === 'default' ? defs.sizes : normalizeSizeList(sizesCustom.list),
     allowUnknownSize: sizesMode === 'default' ? defs.allowUnknownSize : bool(sizesCustom.allowUnknownSize, true),
     sizesAddPer: sizesMode === 'default' ? defs.sizesAddPer : per(sizesCustom.addPer),
+    widths: widthMode === 'default' ? defs.widths : widthMode === 'none' ? [] : normalizeWidthList(o.widths?.list),
+    widthsAddPer: widthMode === 'default' ? defs.widthsAddPer : per(o.widths?.addPer),
     finishes: finishMode === 'default' ? defs.finishes : finishMode === 'none' ? [] : normalizeFinishList(finishCustom),
     engraving: engMode === 'default' ? defs.engraving : engMode === 'none' ? normalizeEngraving({ enabled: false }) : normalizeEngraving(o.engraving),
     notes: bool(o.notes, true),
-    modes: { sizes: sizesMode, finishes: finishMode, engraving: engMode },
+    modes: { sizes: sizesMode, widths: widthMode, finishes: finishMode, engraving: engMode },
   };
 }
 

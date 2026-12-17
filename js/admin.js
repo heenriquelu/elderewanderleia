@@ -950,7 +950,7 @@ function editProduct(index) {
       { type: 'checkbox', path: 'options.notes', label: 'Mostrar campo de observações', wide: true },
     ], markDirty)),
     panel('Preço', pricingBox),
-    panel('Numerações, acabamentos e gravação',
+    panel('Numerações, largura, acabamentos e gravação',
       h('p', { class: 'afield__hint' }, 'Em cada item escolha “Usar padrão” (segue o que está em Padrões dos produtos — se o padrão mudar, este produto muda junto) ou “Personalizar” (cria uma cópia só deste produto, que você pode alterar à vontade).'),
       optionsBox),
     h('div', { class: 'admin-savebar' },
@@ -970,6 +970,9 @@ function editProduct(index) {
     const sizeList = p.options.sizes === 'default' ? defaults().sizes : p.options.sizes.list;
     if (!sizeList.length) errors.push('Informe ao menos uma numeração (ou use o padrão).');
     if (p.options.sizes !== 'default' && hasDup(sizeList.map((x) => x.size))) errors.push('Há numerações repetidas.');
+    const widthList = p.options.widths === 'default' ? defaults().widths : p.options.widths.mode === 'custom' ? p.options.widths.list : null;
+    if (widthList && !widthList.length) errors.push(p.options.widths === 'default' ? 'O padrão de larguras está vazio: cadastre em Padrões dos produtos ou personalize.' : 'Informe ao menos uma largura (ou desmarque “Exibir largura”).');
+    if (widthList && hasDup(widthList.map((x) => x.width))) errors.push('Há larguras repetidas.');
     if (p.options.finishes.mode === 'custom' && hasDup(p.options.finishes.list.map((f) => f.id))) errors.push('Há acabamentos com nomes repetidos.');
     if (p.pricing.mode === 'price' && !(typeof p.pricing.unit === 'number' || typeof p.pricing.pair === 'number')) errors.push('Informe o preço base (unidade ou par) ou escolha “Sob consulta”.');
     if (errors.length) { errors.forEach((e) => toast(e, 'error', 5000)); return; }
@@ -1020,6 +1023,8 @@ function defaults() {
   if (typeof d.allowUnknownSize !== 'boolean') d.allowUnknownSize = true;
   if (!Array.isArray(d.finishes)) d.finishes = [];
   if (d.sizesAddPer !== 'pair') d.sizesAddPer = 'unit';
+  if (!Array.isArray(d.widths)) d.widths = [];
+  if (d.widthsAddPer !== 'pair') d.widthsAddPer = 'unit';
   d.engraving = { enabled: true, maxLength: 20, perPiece: true, price: null, pricePer: 'unit', ...(d.engraving || {}) };
   d.finishes.forEach((f) => { if (f.per !== 'pair') f.per = 'unit'; });
   return d;
@@ -1035,6 +1040,10 @@ function toEditableOptions(o) {
     allowUnknownSize: Array.isArray(o.sizes) ? o.allowUnknownSize !== false : o.sizes.allowUnknownSize !== false,
     addPer: o.sizes?.addPer === 'pair' ? 'pair' : 'unit',
   };
+  // largura: ausente = não exibe neste produto
+  const wm = o.widths === undefined || o.widths === null ? 'none' : optionMode(o.widths, { allowNone: true });
+  out.widths = wm === 'default' ? 'default' : wm === 'none' ? { mode: 'none' }
+    : { mode: 'custom', list: (o.widths.list || []).map((x) => ({ width: String(x.width), add: x.add ?? null })), addPer: o.widths.addPer === 'pair' ? 'pair' : 'unit' };
   const fm = optionMode(o.finishes, { allowNone: true });
   out.finishes = fm === 'default' ? 'default' : fm === 'none' ? { mode: 'none' } : { mode: 'custom', list: clone(Array.isArray(o.finishes) ? o.finishes : o.finishes.list || []) };
   const em = optionMode(o.engraving, { allowNone: true });
@@ -1049,6 +1058,7 @@ function toEditablePricing(pr = {}) {
 function cleanOptions(o) {
   if (o.sizes !== 'default') o.sizes.list = o.sizes.list.filter((x) => String(x.size).trim()).map((x) => ({ size: String(x.size).trim(), add: x.add || null }));
   if (o.finishes.mode === 'custom') o.finishes.list = cleanFinishes(o.finishes.list);
+  if (o.widths.mode === 'custom') o.widths.list = o.widths.list.filter((x) => String(x.width).trim()).map((x) => ({ width: String(x.width).trim().replace('.', ','), add: x.add || null }));
 }
 function cleanFinishes(list) {
   return list.filter((f) => f.label && f.label.trim()).map((f) => ({ id: f.id || slugify(f.label), label: f.label.trim(), description: f.description || '', add: f.add || null, per: f.per === 'pair' ? 'pair' : 'unit' }));
@@ -1066,51 +1076,54 @@ function segmented(label, options, value, onChange) {
 }
 
 /* Tabela de numerações: aro + acréscimo por peça (+ preço final, se houver base) */
-function sizeTable(holder, onChange, basePrice = null, perHolder = null, perKey = 'addPer') {
+const SIZE_TEXTS = { key: 'size', head: 'Aro', one: 'aro', noun: 'numeração', nouns: 'numerações', many: 'as numerações', addLabel: 'Adicionar numeração', perLabel: 'Como cobrar o acréscimo das numerações', example: '10 até 35' };
+const WIDTH_TEXTS = { key: 'width', head: 'Largura (mm)', one: 'mm', noun: 'largura', nouns: 'larguras', many: 'as larguras', addLabel: 'Adicionar largura', perLabel: 'Como cobrar o acréscimo das larguras', example: '3 até 8' };
+
+function sizeTable(holder, onChange, basePrice = null, perHolder = null, perKey = 'addPer', K = SIZE_TEXTS) {
   const box = h('div', { class: 'sizetable' });
   const list = holder.list;
   const from = h('input', { class: 'input', type: 'number', step: '0.5', placeholder: 'de', 'aria-label': 'Numeração inicial' });
   const to = h('input', { class: 'input', type: 'number', step: '0.5', placeholder: 'até', 'aria-label': 'Numeração final' });
-  const extraFrom = h('input', { class: 'input', type: 'text', inputmode: 'decimal', placeholder: 'aro', 'aria-label': 'A partir do aro' });
+  const extraFrom = h('input', { class: 'input', type: 'text', inputmode: 'decimal', placeholder: K.one, 'aria-label': `A partir de (${K.one})` });
   const extraValue = h('input', { class: 'input', type: 'number', step: '0.01', min: '0', placeholder: 'R$', 'aria-label': 'Acréscimo em reais' });
   const toNum = (v) => Number(String(v).replace(',', '.'));
   const rows = h('div', { class: 'sizetable__rows' });
   const drawRows = () => rows.replaceChildren(
     h('div', { class: 'sizetable__row sizetable__row--head', 'aria-hidden': 'true' },
-      h('span', {}, 'Aro'), h('span', {}, 'Acréscimo (R$)'), basePrice !== null ? h('span', {}, 'Preço da unidade') : h('span'), h('span')),
-    ...(list.length ? [] : [h('p', { class: 'muted small' }, 'Nenhuma numeração. Use “Gerar” acima.')]),
+      h('span', {}, K.head), h('span', {}, 'Acréscimo (R$)'), basePrice !== null ? h('span', {}, 'Preço da unidade') : h('span'), h('span')),
+    ...(list.length ? [] : [h('p', { class: 'muted small' }, `Nenhum item. Use “Gerar” acima ou “${K.addLabel}”.`)]),
     ...list.map((row, i) => {
       const final = h('span', { class: 'sizetable__final' }, basePrice !== null ? money(basePrice + (Number(row.add) || 0)) : '');
       return h('div', { class: 'sizetable__row' },
-        h('input', { class: 'input', type: 'text', value: row.size, 'aria-label': `Aro da linha ${i + 1}`, oninput: (e) => { row.size = e.target.value.trim(); onChange(); } }),
-        h('input', { class: 'input', type: 'number', min: '0', step: '0.01', value: row.add ?? '', placeholder: '0,00', 'aria-label': `Acréscimo do aro ${row.size}`,
+        h('input', { class: 'input', type: 'text', value: row[K.key], 'aria-label': `${K.head} da linha ${i + 1}`, oninput: (e) => { row[K.key] = e.target.value.trim(); onChange(); } }),
+        h('input', { class: 'input', type: 'number', min: '0', step: '0.01', value: row.add ?? '', placeholder: '0,00', 'aria-label': `Acréscimo de ${K.one} ${row[K.key]}`,
           oninput: (e) => { row.add = e.target.value === '' ? null : Number(e.target.value); if (basePrice !== null) final.textContent = money(basePrice + (Number(row.add) || 0)); onChange(); } }),
         final,
-        h('button', { class: 'icon-btn icon-btn--sm icon-btn--danger', type: 'button', 'aria-label': `Remover aro ${row.size}`, onclick: () => { list.splice(i, 1); onChange(); drawRows(); } }, icon('trash')));
+        h('button', { class: 'icon-btn icon-btn--sm icon-btn--danger', type: 'button', 'aria-label': `Remover ${K.one} ${row[K.key]}`, onclick: () => { list.splice(i, 1); onChange(); drawRows(); } }, icon('trash')));
     }),
-    h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => { list.push({ size: '', add: null }); onChange(); drawRows(); rows.querySelector('.sizetable__row:last-of-type input')?.focus(); } }, icon('plus'), 'Adicionar numeração'));
+    h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => { list.push({ [K.key]: '', add: null }); onChange(); drawRows(); rows.querySelector('.sizetable__row:last-of-type input')?.focus(); } }, icon('plus'), K.addLabel));
   box.append(...[
-    perHolder ? form(perHolder, [{ type: 'select', path: perKey, label: 'Como cobrar o acréscimo das numerações', options: PER_OPTIONS, wide: true,
+    perHolder ? form(perHolder, [{ type: 'select', path: perKey, label: K.perLabel, options: PER_OPTIONS, wide: true,
       hint: 'Por par: se as duas alianças tiverem acréscimo, cobra só o maior, uma vez.' }], onChange) : null,
     h('div', { class: 'sizetable__tools' },
       h('div', { class: 'range-fill' }, h('span', { class: 'small muted' }, 'Gerar sequência:'), from, to,
         h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => {
           const a = Number(from.value); const b = Number(to.value);
-          if (!Number.isFinite(a) || !Number.isFinite(b) || b < a || b - a > 60) { toast('Informe uma faixa válida (ex.: 10 até 35).', 'error'); return; }
-          if (list.length && !window.confirm('Substituir as numerações atuais pela sequência? Os acréscimos já informados para os mesmos aros são mantidos.')) return;
+          if (!Number.isFinite(a) || !Number.isFinite(b) || b < a || b - a > 60) { toast(`Informe uma faixa válida (ex.: ${K.example}).`, 'error'); return; }
+          if (list.length && !window.confirm(`Substituir ${K.many} atuais pela sequência? Os acréscimos já informados para os mesmos valores são mantidos.`)) return;
           const step = (a % 1 || b % 1) ? 0.5 : 1;
-          const old = new Map(list.map((x) => [x.size, x.add]));
+          const old = new Map(list.map((x) => [x[K.key], x.add]));
           const out = [];
-          for (let x = a; x <= b + 1e-9; x += step) { const sz = String(Math.round(x * 10) / 10).replace('.', ','); out.push({ size: sz, add: old.get(sz) ?? null }); }
+          for (let x = a; x <= b + 1e-9; x += step) { const sz = String(Math.round(x * 10) / 10).replace('.', ','); out.push({ [K.key]: sz, add: old.get(sz) ?? null }); }
           list.splice(0, list.length, ...out); onChange(); drawRows();
         } }, 'Gerar')),
-      h('div', { class: 'range-fill' }, h('span', { class: 'small muted' }, 'Acréscimo a partir do aro'), extraFrom, extraValue,
+      h('div', { class: 'range-fill' }, h('span', { class: 'small muted' }, `Acréscimo a partir de (${K.one})`), extraFrom, extraValue,
         h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => {
           const a = toNum(extraFrom.value); const v = extraValue.value === '' ? null : Number(extraValue.value);
-          if (!Number.isFinite(a)) { toast('Informe a numeração inicial (ex.: 30).', 'error'); return; }
+          if (!Number.isFinite(a)) { toast(`Informe o valor inicial (${K.one}).`, 'error'); return; }
           let n = 0;
-          list.forEach((x) => { if (toNum(x.size) >= a) { x.add = v; n++; } });
-          onChange(); drawRows(); toast(n ? `Acréscimo aplicado em ${n} ${n === 1 ? 'numeração' : 'numerações'}.` : 'Nenhuma numeração a partir desse aro.', n ? 'success' : 'info');
+          list.forEach((x) => { if (toNum(x[K.key]) >= a) { x.add = v; n++; } });
+          onChange(); drawRows(); toast(n ? `Acréscimo aplicado em ${n} ${n === 1 ? K.noun : K.nouns}.` : `Nada a partir desse valor.`, n ? 'success' : 'info');
         } }, 'Aplicar'))),
     rows].filter(Boolean));
   drawRows();
@@ -1154,6 +1167,11 @@ function sizesSummary(list, allowUnknown, mode) {
     (extras.length ? ` · acréscimo ${perShort(mode)} — ${extras.join('; ')}` : ' · sem acréscimos') +
     (allowUnknown ? ' · com “Não sei minha numeração”' : '');
 }
+function widthsSummary(list, mode) {
+  if (!list.length) return 'Nenhuma largura cadastrada no padrão — cadastre em Padrões dos produtos.';
+  const extras = list.filter((x) => x.add > 0).map((x) => `${x.width} mm: + ${money(x.add)}`);
+  return `${list.map((x) => x.width).join(', ')} mm` + (extras.length ? ` · acréscimo ${perShort(mode)} — ${extras.join('; ')}` : ' · sem acréscimos');
+}
 const finishesSummary = (list) => (list.length ? list.map((f) => `${f.label} (${addText(f.add, f.per)})`).join(' · ') : 'Nenhum acabamento cadastrado no padrão.');
 const engravingSummary = (e) => (e.enabled === false ? 'Sem gravação.' : `Até ${e.maxLength} caracteres · ${e.price > 0 ? `${money(e.price)} ${perShort(e.pricePer)}` : 'sem custo'}${e.perPiece ? ' · texto diferente em cada aliança' : ' · mesmo texto no par'}`);
 
@@ -1173,6 +1191,28 @@ function productOptionBlocks(p, markDirty, redraw) {
   const leaveCustom = (what) => window.confirm(`Voltar a usar o padrão? A personalização de ${what} deste produto será descartada.`);
   const sizesMode = o.sizes === 'default' ? 'default' : 'custom';
   const finMode = o.finishes === 'default' ? 'default' : o.finishes.mode;
+  const widthMode = o.widths === 'default' ? 'default' : o.widths.mode;
+  const widthOn = widthMode !== 'none';
+  const widthBlock = h('section', { class: `optblock ${widthMode === 'custom' ? 'is-custom' : ''}` },
+    h('div', { class: 'optblock__head' }, h('h3', {}, 'Largura (mm)'),
+      h('span', { class: `pill ${widthMode === 'custom' ? 'pill--warn' : widthMode === 'default' ? 'pill--ok' : ''}` }, widthMode === 'custom' ? 'Personalizado' : widthMode === 'default' ? 'Padrão' : 'Não exibido')),
+    h('label', { class: 'switch' },
+      h('input', { type: 'checkbox', role: 'switch', checked: widthOn, onchange: (e) => {
+        if (!e.target.checked && widthMode === 'custom' && !leaveCustom('larguras')) { e.target.checked = true; return; }
+        o.widths = e.target.checked ? 'default' : { mode: 'none' };
+        markDirty(); redraw();
+      } }),
+      h('span', { class: 'switch__track', 'aria-hidden': 'true' }),
+      h('span', { class: 'switch__label' }, 'Exibir o campo “Largura” neste produto')),
+    widthOn ? segmented('Largura: origem', [{ value: 'default', label: 'Usar padrão' }, { value: 'custom', label: 'Personalizar' }], widthMode, (m) => {
+      if (m === widthMode) return;
+      if (m === 'default') { if (!leaveCustom('larguras')) return redraw(); o.widths = 'default'; } else o.widths = { mode: 'custom', list: clone(d.widths), addPer: d.widthsAddPer };
+      markDirty(); redraw();
+    }) : h('p', { class: 'afield__hint' }, 'Desligado: o cliente não escolhe largura para este produto.'),
+    widthMode === 'default' ? h('div', { class: 'optblock__summary' }, icon('info'), h('p', {}, widthsSummary(d.widths, d.widthsAddPer), ' ', h('button', { class: 'link-btn', type: 'button', onclick: () => go('defaults') }, 'Editar padrão'))) : null,
+    widthMode === 'custom' ? h('div', { class: 'admin-stack' },
+      h('p', { class: 'afield__hint' }, 'Cópia do padrão — altere à vontade. Informe a largura em milímetros (ex.: 4 ou 4,5). Deixe o acréscimo vazio para cobrar só o preço base.'),
+      sizeTable(o.widths, markDirty, base, o.widths, 'addPer', WIDTH_TEXTS)) : null);
   const engMode = o.engraving === 'default' ? 'default' : o.engraving.mode;
   return [
     optionBlock({
@@ -1189,6 +1229,7 @@ function productOptionBlocks(p, markDirty, redraw) {
         sizeTable(o.sizes, markDirty, base, o.sizes, 'addPer'),
         form(o.sizes, [{ type: 'checkbox', path: 'allowUnknownSize', label: 'Mostrar opção “Não sei minha numeração”', wide: true }], markDirty)),
     }),
+    widthBlock,
     optionBlock({
       title: 'Acabamentos', mode: finMode,
       choices: [{ value: 'default', label: 'Usar padrão' }, { value: 'custom', label: 'Personalizar' }, { value: 'none', label: 'Sem escolha de acabamento' }],
@@ -1233,6 +1274,9 @@ function defaultsView() {
     panel('Numerações padrão', count('sizes'),
       sizeTable({ list: d.sizes }, changed, null, d, 'sizesAddPer'),
       form(d, [{ type: 'checkbox', path: 'allowUnknownSize', label: 'Mostrar opção “Não sei minha numeração”', wide: true }], changed)),
+    panel('Larguras padrão (mm)',
+      h('p', { class: 'afield__hint' }, `${prods.filter((p) => optionMode(p.options?.widths, { allowNone: true }) === 'default' && p.options?.widths !== undefined).length} de ${prods.length} produtos usam este padrão. A largura só aparece nos produtos em que o campo “Largura” estiver ligado.`),
+      sizeTable({ list: d.widths }, changed, null, d, 'widthsAddPer', WIDTH_TEXTS)),
     panel('Acabamentos padrão', count('finishes'), finishRepeater(finHolder, onFin)),
     panel('Gravação padrão', count('engraving'), engravingForm(d.engraving, changed)));
 }

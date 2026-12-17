@@ -144,6 +144,7 @@ function optionsSummary(product) {
     items.push(h('li', {}, h('strong', {}, 'Numeração: '), `aros ${o.sizes[0].size} a ${o.sizes[o.sizes.length - 1].size}${extra}`));
   }
   const perTxt = (mode) => (o.allowPair ? (mode === 'pair' ? ' por par' : ' por aliança') : '');
+  if (o.widths.length) items.push(h('li', {}, h('strong', {}, 'Largura: '), o.widths.length === 1 ? `${o.widths[0].width} mm` : `${o.widths.map((w) => w.width).join(', ')} mm`));
   if (o.finishes.length) items.push(h('li', {}, h('strong', {}, 'Acabamentos: '), o.finishes.map((f) => f.label + (addLabel(f.add, product, st) ? ` (${addLabel(f.add, product, st)}${perTxt(f.per)})` : '')).join(', ')));
   const engPrice = addLabel(o.engraving.price, product, st);
   items.push(h('li', {}, h('strong', {}, 'Gravação: '), o.engraving.enabled ? `disponível (até ${o.engraving.maxLength} caracteres${o.allowPair && o.engraving.perPiece ? ', individual por peça' : ''}${engPrice ? `; ${engPrice}${perTxt(o.engraving.pricePer)}` : ''})` : 'não disponível'));
@@ -277,15 +278,16 @@ function closeLightbox() {
 }
 
 /* ---------------------------------------------------------------- configurador */
-function emptyPiece() {
-  return { size: '', engrave: false, engraving: '' };
+function emptyPiece(product) {
+  const w = product?.options.widths || [];
+  return { size: '', width: w.length === 1 ? w[0].width : '', engrave: false, engraving: '' };
 }
 
 function initialState(product, editItem) {
   const o = product.options;
   if (editItem) {
     const s = clone(editItem);
-    s.pieces = s.pieces.map((p) => ({ ...emptyPiece(), ...p }));
+    s.pieces = s.pieces.map((p) => ({ ...emptyPiece(product), ...p }));
     s.sharedEngrave = !!s.pieces[0]?.engrave;
     s.sharedEngraving = s.pieces[0]?.engraving || '';
     return s;
@@ -295,7 +297,7 @@ function initialState(product, editItem) {
     type,
     quantity: 1,
     finish: o.finishes.length === 1 ? o.finishes[0].id : '',
-    pieces: type === 'pair' ? [emptyPiece(), emptyPiece()] : [emptyPiece()],
+    pieces: type === 'pair' ? [emptyPiece(product), emptyPiece(product)] : [emptyPiece(product)],
     sharedEngrave: false,
     sharedEngraving: '',
     notes: '',
@@ -318,7 +320,7 @@ function configurator(product, editItem) {
     if (!isPriced(product)) { priceEl.hidden = true; return; }
     const pieces = currentPieces();
     const unit = itemUnitPrice({ type: state.type, finish: state.finish, pieces }, product);
-    const incomplete = (o.finishes.length && !state.finish) || pieces.some((pc) => !pc.size);
+    const incomplete = (o.finishes.length && !state.finish) || pieces.some((pc) => !pc.size || (o.widths.length && !pc.width));
     priceEl.hidden = false;
     priceEl.replaceChildren(...[
       h('span', { class: 'configurator__price-label' }, incomplete ? 'Valor estimado (complete as opções)' : 'Valor estimado deste item'),
@@ -368,6 +370,15 @@ function configurator(product, editItem) {
           h('label', { class: 'field__label', for: id }, title ? `Numeração da aliança ${i + 1} ` : 'Numeração ', h('span', { class: 'req' }, '*')),
           select,
           h('p', { class: 'field__error', id: `err-size-${i}` })));
+      if (o.widths.length) {
+        const wid = `width-${i}`;
+        card.append(h('div', { class: 'field', 'data-field': wid },
+          h('label', { class: 'field__label', for: wid }, title ? `Largura da aliança ${i + 1} ` : 'Largura ', h('span', { class: 'req' }, '*')),
+          h('select', { id: wid, class: 'input', 'aria-describedby': `err-${wid}`, onchange: (e) => { piece.width = e.target.value; clearError(wid); updatePrice(); } },
+            h('option', { value: '' }, 'Selecione'),
+            o.widths.map((w) => h('option', { value: w.width, selected: piece.width === w.width }, `${w.width} mm${plus(w.add, o.widthsAddPer) ? ` (${plus(w.add, o.widthsAddPer)})` : ''}`))),
+          h('p', { class: 'field__error', id: `err-${wid}` })));
+      }
       if (perPiece()) card.append(engravingFields(`eng-${i}`, piece, 'engrave', 'engraving', `Gravar a aliança ${i + 1}${plus(o.engraving.price, o.engraving.pricePer) ? ` (${plus(o.engraving.price, o.engraving.pricePer)})` : ''}`));
       piecesWrap.append(card);
     });
@@ -433,16 +444,17 @@ function configurator(product, editItem) {
 
   function currentPieces() {
     return state.pieces.map((pc) => {
-      if (!o.engraving.enabled) return { size: pc.size, engrave: false, engraving: '' };
-      if (perPiece()) return { size: pc.size, engrave: pc.engrave && !!pc.engraving.trim(), engraving: pc.engrave ? pc.engraving.trim() : '' };
-      return { size: pc.size, engrave: state.sharedEngrave, engraving: state.sharedEngrave ? state.sharedEngraving.trim() : '' };
+      const width = o.widths.length ? pc.width || '' : '';
+      if (!o.engraving.enabled) return { size: pc.size, width, engrave: false, engraving: '' };
+      if (perPiece()) return { size: pc.size, width, engrave: pc.engrave && !!pc.engraving.trim(), engraving: pc.engrave ? pc.engraving.trim() : '' };
+      return { size: pc.size, width, engrave: state.sharedEngrave, engraving: state.sharedEngrave ? state.sharedEngraving.trim() : '' };
     });
   }
 
   function setType(t) {
     state.type = t;
     const prev = state.pieces;
-    state.pieces = t === 'pair' ? [prev[0] || emptyPiece(), prev[1] || emptyPiece()] : [prev[0] || emptyPiece()];
+    state.pieces = t === 'pair' ? [prev[0] || emptyPiece(product), prev[1] || emptyPiece(product)] : [prev[0] || emptyPiece(product)];
     draw();
     $(`input[name="type"][value="${t}"]`, form)?.focus();
   }
@@ -467,6 +479,7 @@ function configurator(product, editItem) {
     if (o.finishes.length && !state.finish) { setError('finish', 'Escolha um acabamento.'); messages.push('Escolha o acabamento.'); }
     state.pieces.forEach((pc, i) => {
       if (!pc.size) { setError(`size-${i}`, 'Selecione a numeração.'); messages.push(state.pieces.length > 1 ? `Informe a numeração da aliança ${i + 1}.` : 'Informe a numeração.'); }
+      if (o.widths.length && !o.widths.some((w) => w.width === pc.width)) { setError(`width-${i}`, 'Selecione a largura.'); messages.push(state.pieces.length > 1 ? `Informe a largura da aliança ${i + 1}.` : 'Informe a largura.'); }
       if (perPiece() && pc.engrave && !pc.engraving.trim()) { setError(`eng-${i}`, 'Digite o texto da gravação ou desmarque a opção.'); messages.push(`Digite a gravação da aliança ${i + 1}.`); }
     });
     if (o.engraving.enabled && !perPiece() && state.sharedEngrave && !state.sharedEngraving.trim()) {
