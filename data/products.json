@@ -57,6 +57,7 @@
         "allowPair": true,
         "notes": true,
         "sizes": "default",
+        "widths": "default",
         "finishes": "default",
         "engraving": "default"
       },

@@ -387,7 +387,36 @@
     ],
     "sizesAddPer": "unit",
     "allowUnknownSize": true,
-    "widths": [],
+    "widths": [
+      {
+        "width": "4",
+        "add": null
+      },
+      {
+        "width": "5",
+        "add": null
+      },
+      {
+        "width": "6",
+        "add": null
+      },
+      {
+        "width": "7",
+        "add": null
+      },
+      {
+        "width": "8",
+        "add": null
+      },
+      {
+        "width": "9",
+        "add": null
+      },
+      {
+        "width": "10",
+        "add": null
+      }
+    ],
     "widthsAddPer": "unit",
     "finishes": [
       {
