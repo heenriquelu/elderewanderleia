@@ -56,6 +56,70 @@ export async function optimizeImage(file, { maxSize = 1600, quality = 0.82 } = {
   return { blob, ext, width, height };
 }
 
+/* ------------------------------------------------------------ vídeos curtos */
+export const VIDEO_MAX_BYTES = 25 * 1024 * 1024;
+const VIDEO_EXT = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'video/x-m4v': 'mp4' };
+
+/**
+ * Confere um vídeo curto escolhido no painel (formato, tamanho e se o navegador
+ * consegue abri-lo) e gera a capa (primeiro quadro, em WebP/JPG).
+ * O vídeo em si não é recomprimido: o navegador não faz isso de forma confiável.
+ */
+export async function prepareVideo(file, { maxBytes = VIDEO_MAX_BYTES, posterSize = 1200 } = {}) {
+  const type = (file.type || '').toLowerCase();
+  const nameExt = (file.name.split('.').pop() || '').toLowerCase();
+  const ext = VIDEO_EXT[type] || (['mp4', 'm4v', 'webm', 'mov'].includes(nameExt) ? nameExt.replace('m4v', 'mp4') : '');
+  if (!ext) throw new Error('Formato de vídeo não aceito. Use MP4 (recomendado), WebM ou MOV.');
+  if (file.size > maxBytes) {
+    const mb = (file.size / 1024 / 1024).toFixed(1);
+    throw new Error(`O vídeo tem ${mb} MB e o limite é ${Math.round(maxBytes / 1024 / 1024)} MB. Diminua a duração ou exporte em 720p/1080p (ex.: CapCut, ou “Mais compatível” na câmera do iPhone) e tente de novo. Para vídeos longos, use um link do YouTube.`);
+  }
+
+  const url = URL.createObjectURL(file);
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  try {
+    await new Promise((resolve, reject) => {
+      video.onloadeddata = resolve;
+      video.onerror = () => reject(new Error('Este navegador não conseguiu abrir o vídeo (provavelmente o formato HEVC do iPhone). Exporte em MP4 (H.264) — no iPhone: Ajustes → Câmera → Formatos → “Mais compatível”.'));
+      video.src = url;
+    });
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const width = video.videoWidth || 0;
+    const height = video.videoHeight || 0;
+
+    let poster = null;
+    try {
+      await new Promise((resolve) => {
+        const t = Math.min(0.5, duration / 3 || 0);
+        if (t <= 0) { resolve(); return; }
+        const timer = setTimeout(resolve, 3000);
+        video.onseeked = () => { clearTimeout(timer); resolve(); };
+        video.currentTime = t;
+      });
+      if (width && height) {
+        const scale = Math.min(1, posterSize / Math.max(width, height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        let blob = await canvasToBlob(canvas, 'image/webp', 0.8);
+        let pext = 'webp';
+        if (!blob || blob.type !== 'image/webp') { blob = await canvasToBlob(canvas, 'image/jpeg', 0.82); pext = 'jpg'; }
+        if (blob) poster = { blob, ext: pext, width: canvas.width, height: canvas.height };
+      }
+    } catch { poster = null; /* a capa é opcional */ }
+
+    return { blob: file, ext, width, height, duration, poster };
+  } finally {
+    video.removeAttribute('src');
+    video.load();
+    URL.revokeObjectURL(url);
+  }
+}
+
 /** Gera ícone quadrado PNG (recorte central) no tamanho pedido. */
 export async function squareIcon(file, size, background = null) {
   const { im, url } = await loadImage(file);

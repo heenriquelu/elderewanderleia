@@ -268,3 +268,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   .sizetable .range-fill > span { grid-column: 1 / -1; }
 }
 .afield__hint--ok { color: var(--success); font-weight: 600; }
+
+/* Vídeos do produto */
+.videofield { margin-bottom: 0.5rem; }
+.videofield__preview video { width: 100%; height: 100%; object-fit: contain; background: #000; }

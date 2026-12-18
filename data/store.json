@@ -70,6 +70,26 @@
     "ctaWhatsApp": "Falar no WhatsApp",
     "ctaStore": "Conheça nossa loja"
   },
+  "paymentInfo": {
+    "enabled": true,
+    "eyebrow": "Pagamento e entrega",
+    "title": "Nenhum pagamento é feito pelo site",
+    "text": "Aqui você só escolhe e monta o seu pedido. O pagamento e a entrega são combinados com a gente pelo WhatsApp, depois que você enviar o pedido.",
+    "steps": [
+      {
+        "title": "Monte seu pedido",
+        "text": "Escolha as peças, a numeração, o acabamento e a forma de entrega."
+      },
+      {
+        "title": "Envie pelo WhatsApp",
+        "text": "O pedido vai pronto para a nossa conversa, sem nenhuma cobrança no site."
+      },
+      {
+        "title": "Combine pagamento e entrega",
+        "text": "Confirmamos o valor e combinamos com você a forma de pagamento e a retirada ou o envio."
+      }
+    ]
+  },
   "about": {
     "eyebrow": "Sobre nós",
     "title": "Tradição artesanal em cada detalhe",
@@ -272,7 +292,7 @@
   },
   "settings": {
     "currency": "BRL",
-    "themeMode": "system",
+    "themeMode": "light",
     "whatsappGreeting": "Olá! Montei um pedido pelo site e gostaria de um orçamento:",
     "noPriceLabel": "Consulte pelo WhatsApp",
     "askCustomerName": true,
@@ -447,6 +467,18 @@
       "perPiece": true,
       "price": null,
       "pricePer": "unit"
+    },
+    "delivery": {
+      "pickup": {
+        "enabled": true,
+        "label": "Retirar na loja",
+        "description": "Você retira a peça pronta na nossa loja."
+      },
+      "ship": {
+        "enabled": true,
+        "label": "Combinar envio pelo WhatsApp",
+        "description": "Combinamos com você a forma e o valor do envio."
+      }
     }
   }
 }

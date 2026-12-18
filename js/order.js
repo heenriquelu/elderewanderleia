@@ -23,6 +23,11 @@ export function widthLabel(width) {
   return width ? `${width} mm` : '—';
 }
 
+export function deliveryLabel(product, id) {
+  if (!id) return '';
+  return product?.options.delivery.find((d) => d.id === id)?.label || (id === 'pickup' ? 'Retirar na loja' : 'Combinar envio pelo WhatsApp');
+}
+
 export function finishLabel(product, finishId) {
   if (!finishId) return '';
   return product?.options.finishes.find((f) => f.id === finishId)?.label || finishId;
@@ -143,6 +148,7 @@ export function describeItem(item, product) {
       lines.push({ label, value: pc.engrave && pc.engraving ? `“${pc.engraving}”` : 'Sem gravação' });
     }
   });
+  if (item.delivery) lines.push({ label: 'Entrega', value: deliveryLabel(product, item.delivery) });
   if (item.notes) lines.push({ label: 'Observações', value: item.notes });
   return lines;
 }

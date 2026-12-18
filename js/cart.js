@@ -41,6 +41,7 @@ function sanitize(raw) {
         engraving: typeof p?.engraving === 'string' ? p.engraving.slice(0, 200) : '',
       })),
       engravingShared: !!it.engravingShared,
+      delivery: it.delivery === 'pickup' || it.delivery === 'ship' ? it.delivery : '',
       notes: typeof it.notes === 'string' ? it.notes.slice(0, 1000) : '',
       snapshot: it.snapshot && typeof it.snapshot === 'object' ? { name: String(it.snapshot.name || ''), image: String(it.snapshot.image || '') } : {},
       createdAt: Number(it.createdAt) || Date.now(),
@@ -212,7 +213,7 @@ function paymentNotice(compact = false) {
   return h('div', { class: `notice ${compact ? 'notice--compact' : ''}`, role: 'note' },
     icon('info'),
     h('p', {}, compact
-      ? h('span', {}, h('strong', {}, 'Nenhum pagamento é feito pelo site. '), 'Seu pedido vai pelo WhatsApp para orçamento e confirmação; o pagamento é combinado direto com a empresa.')
+      ? h('span', {}, h('strong', {}, 'Nenhum pagamento é feito pelo site. '), 'Depois que você enviar o pedido pelo WhatsApp, a loja confirma o valor e combina com você o pagamento e a entrega.')
       : ctx.store.paymentNotice));
 }
 
@@ -285,6 +286,7 @@ function validateCart() {
     const p = ctx.productsById.get(it.productId);
     if (it.pieces.some((pc) => !pc.size)) return `Falta a numeração em “${p.name}”. Use “Editar” para completar.`;
     if (p.options.widths.length && it.pieces.some((pc) => !p.options.widths.some((w) => w.width === pc.width))) return `Falta a largura em “${p.name}”. Use “Editar” para completar.`;
+    if (p.options.delivery.length && !p.options.delivery.some((d) => d.id === it.delivery)) return `Falta escolher a entrega em “${p.name}”. Use “Editar” para completar.`;
     if (p.options.finishes.length && !it.finish) return `Falta o acabamento em “${p.name}”. Use “Editar” para completar.`;
   }
   return null;

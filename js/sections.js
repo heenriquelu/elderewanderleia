@@ -7,6 +7,7 @@ import { videoBlock } from './video.js';
 const NAV = [
   { href: '#inicio', label: 'Início' },
   { href: '#sobre', label: 'Sobre' },
+  { href: '#pagamento', label: 'Pagamento e entrega', when: (s) => s.paymentInfo.enabled },
   { href: '#como-funciona', label: 'Como funciona' },
   { href: '#catalogo', label: 'Catálogo' },
   { href: '#medidas', label: 'Descobrir minha numeração', when: (s) => s.ringSize.enabled },
@@ -111,6 +112,28 @@ export function paymentNoticeBlock(store) {
   return h('aside', { class: 'payment-notice', 'aria-label': 'Aviso importante sobre pagamento' },
     icon('info', 'payment-notice__icon'),
     h('p', {}, h('strong', {}, 'IMPORTANTE: '), store.paymentNotice.replace(/^IMPORTANTE:\s*/i, '')));
+}
+
+/* ---------------------------------------------------------------- Pagamento e entrega */
+export function renderPayment(root, store) {
+  const pi = store.paymentInfo;
+  const section = root.closest('section');
+  if (!pi.enabled) { section.hidden = true; return; }
+  section.hidden = false;
+  const icons = ['bag', 'whatsapp', 'check'];
+  root.replaceChildren(
+    h('div', { class: 'paystrip__head' },
+      h('span', { class: 'paystrip__badge', 'aria-hidden': 'true' }, icon('info')),
+      h('div', {},
+        pi.eyebrow ? h('p', { class: 'eyebrow' }, pi.eyebrow) : null,
+        h('h2', { class: 'paystrip__title', id: 'pagamento-title' }, pi.title),
+        pi.text ? h('p', { class: 'paystrip__text' }, pi.text) : null)),
+    pi.steps.length ? h('ol', { class: 'paystrip__steps' }, pi.steps.map((st, i) => h('li', { class: 'paystrip__step' },
+      h('span', { class: 'paystrip__num', 'aria-hidden': 'true' }, String(i + 1)),
+      icon(icons[i] || 'check', 'paystrip__icon'),
+      h('div', {},
+        h('h3', {}, h('span', { class: 'sr-only' }, `Passo ${i + 1}: `), st.title),
+        st.text ? h('p', {}, st.text) : null)))) : null);
 }
 
 /* ---------------------------------------------------------------- Numeração do dedo */

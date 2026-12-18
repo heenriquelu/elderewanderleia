@@ -42,7 +42,7 @@ function fromB64url(str) {
   return Uint8Array.from(s, (c) => c.charCodeAt(0));
 }
 
-/* Formato compacto: cada item = [id, 'u'|'p', qtd, acabamento, [[aro, gravação, largura]…], gravaçãoÚnica] */
+/* Formato compacto: cada item = [id, 'u'|'p', qtd, acabamento, [[aro, gravação, largura]…], gravaçãoÚnica, entrega 'r'|'e'] */
 function pack(items, total, customerName) {
   return {
     v: 1,
@@ -56,6 +56,7 @@ function pack(items, total, customerName) {
       it.finish || '',
       it.pieces.map((pc) => [pc.size, pc.engrave && pc.engraving ? pc.engraving : '', pc.width || '']),
       it.engravingShared ? 1 : 0,
+      it.delivery === 'pickup' ? 'r' : it.delivery === 'ship' ? 'e' : '',
     ]),
   };
 }
@@ -65,13 +66,14 @@ function unpack(p) {
     createdAt: new Date(p.t * 1000),
     total: typeof p.s === 'number' ? p.s / 100 : null,
     customerName: p.n || '',
-    items: (p.c || []).map(([productId, type, quantity, finish, pieces, shared]) => ({
+    items: (p.c || []).map(([productId, type, quantity, finish, pieces, shared, delivery]) => ({
       productId,
       type: type === 'p' ? 'pair' : 'unit',
       quantity,
       finish,
       pieces: pieces.map(([size, engraving, width]) => ({ size, width: width || '', engrave: !!engraving, engraving })),
       engravingShared: !!shared,
+      delivery: delivery === 'r' ? 'pickup' : delivery === 'e' ? 'ship' : '',
     })),
   };
 }

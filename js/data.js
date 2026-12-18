@@ -1,6 +1,8 @@
 /* Carregamento, validação e normalização dos arquivos JSON */
 import { CONFIG, DATA_KEYS } from './config.js';
 import { storage, clone, slugify } from './utils.js';
+import { parseVideo } from './video.js';
+import { pendingBlobs } from './media.js';
 
 export class DataLoadError extends Error {}
 
@@ -43,9 +45,29 @@ export async function loadSiteData() {
     if (draft && draft.data) {
       source = { ...raw, ...clone(draft.data) };
       preview = true;
+      // fotos e vídeos escolhidos no painel e ainda não publicados: usa a cópia guardada neste navegador
+      if (Array.isArray(draft.pendingImages) && draft.pendingImages.length) {
+        source = await usePendingFiles(source, draft.pendingImages.map((p) => p.target));
+      }
     }
   }
   return { ...normalizeAll(source), preview };
+}
+
+async function usePendingFiles(source, paths) {
+  const urls = new Map();
+  for (const path of paths) {
+    const blob = await pendingBlobs.get(path);
+    if (blob) urls.set(path, URL.createObjectURL(blob));
+  }
+  if (!urls.size) return source;
+  const swap = (v) => {
+    if (typeof v === 'string') return urls.get(v) || v;
+    if (Array.isArray(v)) return v.map(swap);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)]));
+    return v;
+  };
+  return swap(source);
 }
 
 export function normalizeAll(raw) {
@@ -67,6 +89,22 @@ export function normalizeImage(img) {
   if (typeof img === 'string') return { src: img, alt: '' };
   if (!img.src) return null;
   return { src: str(img.src), alt: str(img.alt), width: Number(img.width) || undefined, height: Number(img.height) || undefined, credit: str(img.credit) };
+}
+
+/* Vídeo do produto:
+   { type: 'file', src: 'assets/videos/...mp4', poster: {src,...}, title }  (vídeo curto hospedado no site)
+   { type: 'youtube', url: 'https://youtu.be/...', title }                 (vídeo longo no YouTube/Vimeo) */
+export function normalizeVideo(v) {
+  if (!v || typeof v !== 'object') return null;
+  const title = str(v.title);
+  if (v.type === 'file') {
+    if (!str(v.src).trim()) return null;
+    return { type: 'file', src: str(v.src).trim(), poster: normalizeImage(v.poster), title, width: Number(v.width) || undefined, height: Number(v.height) || undefined };
+  }
+  const url = str(v.url).trim();
+  const parsed = parseVideo(url);
+  if (!parsed || !parsed.embed) return null;
+  return { type: 'youtube', url, title, provider: parsed.provider, embed: parsed.embed, thumb: parsed.thumb || '', vertical: !!parsed.vertical };
 }
 
 export function normalizeStore(s) {
@@ -99,6 +137,13 @@ export function normalizeStore(s) {
     paymentNotice: str(s.paymentNotice),
     physicalStore: { images: [], ...(s.physicalStore || {}) },
     ringSize: normalizeRingSize(s.ringSize),
+    paymentInfo: {
+      enabled: bool(s.paymentInfo?.enabled, true),
+      eyebrow: str(s.paymentInfo?.eyebrow, 'Pagamento e entrega'),
+      title: str(s.paymentInfo?.title, 'Nenhum pagamento é feito pelo site'),
+      text: str(s.paymentInfo?.text),
+      steps: arr(s.paymentInfo?.steps).filter((x) => x && (x.title || x.text)).map((x) => ({ title: str(x.title), text: str(x.text) })),
+    },
     faq: normalizeFaq(s.faq),
     testimonialsSection: s.testimonialsSection || {},
     seo: s.seo || {},
@@ -181,6 +226,16 @@ function normalizeEngraving(e = {}) {
   };
 }
 
+/* Formas de entrega (valem para todos os produtos) */
+function normalizeDelivery(dl = {}) {
+  dl = dl || {};
+  const opt = (o, label, description) => ({ enabled: bool(o?.enabled, true), label: str(o?.label, label) || label, description: str(o?.description, description) });
+  return [
+    { id: 'pickup', ...opt(dl.pickup, 'Retirar na loja', 'Você retira a peça pronta na nossa loja.') },
+    { id: 'ship', ...opt(dl.ship, 'Combinar envio pelo WhatsApp', 'Combinamos com você a forma e o valor do envio.') },
+  ].filter((o) => o.enabled);
+}
+
 export function normalizeProductDefaults(d = {}) {
   d = d || {};
   return {
@@ -189,6 +244,7 @@ export function normalizeProductDefaults(d = {}) {
     allowUnknownSize: bool(d.allowUnknownSize, true),
     widths: normalizeWidthList(d.widths),
     widthsAddPer: per(d.widthsAddPer),
+    delivery: normalizeDelivery(d.delivery),
     finishes: normalizeFinishList(d.finishes),
     engraving: normalizeEngraving({ enabled: true, ...(d.engraving || {}) }),
   };
@@ -221,6 +277,7 @@ function resolveOptions(o, defs) {
     finishes: finishMode === 'default' ? defs.finishes : finishMode === 'none' ? [] : normalizeFinishList(finishCustom),
     engraving: engMode === 'default' ? defs.engraving : engMode === 'none' ? normalizeEngraving({ enabled: false }) : normalizeEngraving(o.engraving),
     notes: bool(o.notes, true),
+    delivery: defs.delivery,
     modes: { sizes: sizesMode, widths: widthMode, finishes: finishMode, engraving: engMode },
   };
 }
@@ -259,6 +316,7 @@ export function normalizeProducts(p, defaults = normalizeProductDefaults()) {
         highlights: arr(x.highlights).map(String),
         availability: ['available', 'on-demand', 'unavailable'].includes(x.availability) ? x.availability : 'available',
         images: arr(x.images).map(normalizeImage).filter(Boolean),
+        videos: arr(x.videos).map(normalizeVideo).filter(Boolean),
         specs: arr(x.specs).filter((s) => s && s.label),
         additionalInfo: str(x.additionalInfo),
         options: resolveOptions(o, defaults),

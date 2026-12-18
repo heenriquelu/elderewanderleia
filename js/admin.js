@@ -14,7 +14,7 @@ import { loadPublishedData, validateData, detectDataKey, optionMode } from './da
 import { createZip, readZip } from './zip.js';
 import { applyTheme, currentTheme } from './theme.js';
 import * as gh from './github.js';
-import { optimizeImage, squareIcon, pendingBlobs } from './media.js';
+import { optimizeImage, squareIcon, pendingBlobs, prepareVideo, VIDEO_MAX_BYTES } from './media.js';
 import { parseVideo } from './video.js';
 
 /* ------------------------------------------------------------------ estado */
@@ -295,7 +295,7 @@ function field(target, f, onChange) {
     case 'heading':
       return h('div', { class: 'afield--wide aform__heading' }, h('h3', {}, f.label), f.hint ? h('p', { class: 'afield__hint' }, f.hint) : null);
     case 'custom':
-      return h('div', { class: 'afield--wide' }, f.render());
+      return h('div', { class: 'afield--wide' }, f.render(target, onChange));
     case 'textarea':
       return wrap(label(), h('textarea', { id, class: 'input', rows: f.rows || 4, placeholder: f.placeholder || null, maxlength: f.maxlength || null, oninput: (e) => set(e.target.value) }, value ?? ''), hint);
     case 'number':
@@ -414,6 +414,110 @@ function imageField(target, f, onChange) {
   return box;
 }
 
+/* Vídeo do produto: arquivo curto (enviado ao site) ou link do YouTube/Vimeo */
+const formatSize = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round((bytes || 0) / 1024)} KB`);
+
+function videoItemEditor(v, onChange, folder = 'assets/videos/products') {
+  const box = h('div', { class: 'aform videofield' });
+  const draw = () => {
+    const type = v.type === 'youtube' ? 'youtube' : 'file';
+    const typeSel = h('select', { class: 'input', 'aria-label': 'Tipo de vídeo', onchange: (e) => {
+      v.type = e.target.value;
+      if (v.type === 'youtube') { delete v.src; delete v.poster; delete v.width; delete v.height; v.url = v.url || ''; } else { delete v.url; v.src = v.src || ''; }
+      onChange?.(); draw();
+    } },
+    h('option', { value: 'file', selected: type === 'file' }, `Vídeo curto (arquivo até ${Math.round(VIDEO_MAX_BYTES / 1024 / 1024)} MB)`),
+    h('option', { value: 'youtube', selected: type === 'youtube' }, 'Link do YouTube / Vimeo (vídeo longo)'));
+    const title = h('input', { class: 'input', type: 'text', value: v.title || '', placeholder: 'Ex.: Aliança girando na luz natural', 'aria-label': 'Título do vídeo (opcional)', oninput: (e) => { v.title = e.target.value; onChange?.(); } });
+    const head = [
+      h('div', { class: 'field afield' }, h('span', { class: 'field__label' }, 'Tipo'), typeSel),
+      h('div', { class: 'field afield' }, h('span', { class: 'field__label' }, 'Título (opcional)'), title),
+    ];
+    box.replaceChildren(...head, type === 'youtube' ? linkPart() : filePart());
+  };
+
+  const linkPart = () => {
+    const status = h('p', { class: 'afield__hint', 'aria-live': 'polite' });
+    const thumb = h('div', { class: 'imagefield__preview' });
+    const show = () => {
+      const pv = parseVideo(v.url);
+      const ok = pv && pv.embed;
+      status.className = `afield__hint ${ok ? 'afield__hint--ok' : v.url ? 'afield__hint--warn' : ''}`;
+      status.replaceChildren(!v.url ? 'Cole o link do vídeo (ex.: https://www.youtube.com/watch?v=… ou https://youtu.be/…).'
+        : ok ? `✓ Vídeo do ${pv.label} reconhecido${pv.vertical ? ' (vertical/Shorts)' : ''}.`
+          : 'Link não reconhecido. Use um link do YouTube ou do Vimeo.');
+      thumb.replaceChildren(pv?.thumb ? h('img', { src: pv.thumb, alt: '' }) : h('span', { class: 'muted small' }, ok ? pv.label : 'Sem vídeo'));
+    };
+    const input = h('input', { class: 'input', type: 'url', inputmode: 'url', value: v.url || '', placeholder: 'https://www.youtube.com/watch?v=…', autocomplete: 'off', 'aria-label': 'Link do vídeo',
+      oninput: (e) => { v.url = e.target.value.trim(); show(); onChange?.(); } });
+    show();
+    return h('div', { class: 'afield--wide imagefield' },
+      h('div', { class: 'imagefield__grid' }, thumb, h('div', { class: 'imagefield__inputs' }, input, status)));
+  };
+
+  const filePart = () => {
+    const src = v.src || '';
+    const preview = h('div', { class: 'imagefield__preview videofield__preview' });
+    if (src) {
+      const vid = h('video', { src: objectUrls.get(src) || assetUrl(src), controls: true, playsinline: true, preload: 'metadata', poster: v.poster?.src ? (objectUrls.get(v.poster.src) || assetUrl(v.poster.src)) : null });
+      vid.muted = true;
+      vid.addEventListener('error', () => preview.replaceChildren(h('span', { class: 'imagefield__missing' }, icon('alert'), 'Vídeo não encontrado. Escolha o arquivo novamente.')));
+      preview.append(vid);
+    } else preview.append(h('span', { class: 'muted small' }, 'Sem vídeo'));
+    const progress = h('p', { class: 'afield__hint', 'aria-live': 'polite' });
+    const file = h('input', { type: 'file', accept: 'video/mp4,video/webm,video/quicktime,.mp4,.m4v,.webm,.mov', class: 'sr-only', 'aria-label': 'Escolher vídeo',
+      onchange: async (e) => {
+        const fl = e.target.files?.[0];
+        e.target.value = '';
+        if (!fl) return;
+        progress.textContent = 'Verificando o vídeo…';
+        let out;
+        try {
+          out = await prepareVideo(fl);
+        } catch (err) {
+          progress.textContent = '';
+          toast(err.message, 'error', 9000);
+          return;
+        }
+        const baseName = (slugify(fl.name.replace(/\.[^.]+$/, '')) || 'video').slice(0, 40);
+        const stem = `${baseName}-${Math.random().toString(36).slice(2, 6)}`;
+        const path = `${folder}/${stem}.${out.ext}`;
+        addPendingImage(path, out.blob, fl.name);
+        v.src = path;
+        v.width = out.width || undefined;
+        v.height = out.height || undefined;
+        if (out.poster) {
+          const posterPath = `assets/images/products/${stem}-capa.${out.poster.ext}`;
+          addPendingImage(posterPath, out.poster.blob, `${stem}-capa.${out.poster.ext}`);
+          v.poster = { src: posterPath, width: out.poster.width, height: out.poster.height, alt: '' };
+        } else delete v.poster;
+        const secs = out.duration ? `, ${Math.round(out.duration)} s` : '';
+        toast(`Vídeo pronto (${out.width}×${out.height}${secs}, ${formatSize(out.blob.size)}). Ele será enviado ao publicar.`, 'success', 5000);
+        if (out.duration > 60) toast('Este vídeo tem mais de 1 minuto. Para vídeos longos, prefira um link do YouTube: carrega mais rápido para o visitante.', 'info', 8000);
+        if (out.ext === 'mov') toast('Vídeo .MOV: funciona no iPhone e no Chrome, mas alguns navegadores podem não tocar. Se possível, use MP4.', 'info', 8000);
+        onChange?.();
+        changed();
+        draw();
+      } });
+    const pending = meta.pendingImages.find((x) => x.target === src);
+    return h('div', { class: 'afield--wide imagefield' },
+      h('div', { class: 'imagefield__grid' },
+        preview,
+        h('div', { class: 'imagefield__inputs' },
+          h('input', { class: 'input', type: 'text', value: src, placeholder: `${folder}/nome-do-video.mp4`, 'aria-label': 'Caminho do vídeo',
+            onchange: (e) => { v.src = e.target.value.trim(); delete v.poster; onChange?.(); draw(); } }),
+          h('div', { class: 'admin-actions' },
+            h('label', { class: 'btn btn--ghost btn--sm' }, icon('upload'), 'Escolher vídeo do computador', file),
+            src ? h('button', { class: 'link-btn link-btn--danger', type: 'button', onclick: () => { v.src = ''; delete v.poster; delete v.width; delete v.height; onChange?.(); draw(); } }, icon('trash'), 'Remover') : null),
+          progress,
+          pending ? h('p', { class: 'afield__hint afield__hint--warn' }, icon('upload'), gh.isConfigured() ? `Vídeo novo (${formatSize(pending.size)}): será enviado ao site quando você clicar em “Publicar”.` : `Vídeo novo: conecte o GitHub em “Publicar no site” (ou copie “${pending.file}” para ${pending.target}).`) : null,
+          h('p', { class: 'afield__hint' }, `MP4 de até ${Math.round(VIDEO_MAX_BYTES / 1024 / 1024)} MB. Dica: grave curto (5–30 s), em 720p ou 1080p; o som é desligado na galeria. A capa é gerada automaticamente a partir do vídeo.`))));
+  };
+
+  draw();
+  return box;
+}
+
 /* ------------------------------------------------------------------ utilidades de UI */
 const panel = (title, ...children) => h('section', { class: 'apanel' }, title ? h('h2', { class: 'apanel__title' }, title) : null, ...children);
 const sectionForm = (target, fields) => form(target, fields, changed);
@@ -513,6 +617,14 @@ function company() {
         fields: [{ type: 'text', path: 'title', label: 'Título' }, { type: 'textarea', path: 'text', label: 'Texto', rows: 2 }] },
       { type: 'textarea', path: 'paymentNotice', label: 'Aviso de pagamento (obrigatório)', rows: 4, wide: true, hint: 'Aparece em destaque na seção “Como funciona” e na revisão do pedido.' },
     ])),
+    panel('Faixa “Pagamento e entrega” (logo abaixo do topo)', sectionForm(s, [
+      { type: 'checkbox', path: 'paymentInfo.enabled', label: 'Mostrar esta faixa no site', wide: true },
+      { type: 'text', path: 'paymentInfo.eyebrow', label: 'Chamada pequena' },
+      { type: 'text', path: 'paymentInfo.title', label: 'Título', placeholder: 'Nenhum pagamento é feito pelo site' },
+      { type: 'textarea', path: 'paymentInfo.text', label: 'Texto', rows: 3, wide: true },
+      { type: 'repeater', path: 'paymentInfo.steps', label: 'Passos', itemLabel: 'Passo', addLabel: 'Adicionar passo', newItem: { title: '', text: '' },
+        fields: [{ type: 'text', path: 'title', label: 'Título' }, { type: 'textarea', path: 'text', label: 'Texto', rows: 2 }] },
+    ]), h('p', { class: 'afield__hint' }, 'Além desta faixa, o aviso “Nenhum pagamento é feito pelo site” aparece sempre na tela de cada produto e no carrinho.')),
     panel('Prévia rápida', companyPreview()));
 }
 
@@ -892,7 +1004,7 @@ const NEW_PRODUCT = () => ({
   id: '', name: '', category: (data.categories.categories || [])[0]?.id || '', active: true, featured: false, demo: false,
   createdAt: new Date().toISOString().slice(0, 10),
   shortDescription: '', description: '', highlights: [], availability: 'available',
-  images: [], specs: [], additionalInfo: '',
+  images: [], videos: [], specs: [], additionalInfo: '',
   options: { allowUnit: true, allowPair: false, sizes: 'default', finishes: 'default', engraving: 'default', notes: true },
   pricing: { mode: 'consult', label: '' },
 });
@@ -910,6 +1022,8 @@ function editProduct(index) {
 
   const imagesHolder = { list: (p.images || []).map((im) => ({ img: im })) };
   const syncImages = () => { p.images = imagesHolder.list.map((x) => x.img).filter((x) => x && x.src); markDirty(); };
+  const videosHolder = { list: clone(p.videos || []) };
+  const syncVideos = () => { p.videos = videosHolder.list.filter((v) => (v.type === 'file' ? v.src : v.url)).map(clone); markDirty(); };
 
   const pricingBox = h('div', { class: 'afield--wide' });
   const optionsBox = h('div', { class: 'admin-stack' });
@@ -944,6 +1058,10 @@ function editProduct(index) {
       h('p', { class: 'afield__hint' }, 'A primeira foto é a principal (card do catálogo). Use as setas para mudar a ordem.'),
       repeater(imagesHolder, { path: 'list', label: 'Galeria', itemLabel: 'Foto', addLabel: 'Adicionar foto', newItem: { img: null },
         fields: [{ type: 'image', path: 'img', label: 'Foto', folder: 'assets/images/products', credit: true }] }, syncImages)),
+    panel('Vídeos',
+      h('p', { class: 'afield__hint' }, `Aparecem na galeria do produto, depois das fotos. “Vídeo curto”: arquivo de até ${Math.round(VIDEO_MAX_BYTES / 1024 / 1024)} MB enviado ao site — toca sozinho, sem som e em loop (ideal: 5 a 30 segundos, MP4). “Link do YouTube”: para vídeos longos; o visitante clica para assistir.`),
+      repeater(videosHolder, { path: 'list', label: 'Vídeos do produto', itemLabel: 'Vídeo', addLabel: 'Adicionar vídeo', newItem: { type: 'file', src: '', title: '' },
+        fields: [{ type: 'custom', render: (item, onChange) => videoItemEditor(item, onChange) }] }, syncVideos)),
     panel('Tipo de pedido', form(p, [
       { type: 'checkbox', path: 'options.allowUnit', label: 'Permitir pedido de uma unidade' },
       { type: 'checkbox', path: 'options.allowPair', label: 'Permitir par de alianças' },
@@ -951,7 +1069,7 @@ function editProduct(index) {
     ], markDirty)),
     panel('Preço', pricingBox),
     panel('Numerações, largura, acabamentos e gravação',
-      h('p', { class: 'afield__hint' }, 'Em cada item escolha “Usar padrão” (segue o que está em Padrões dos produtos — se o padrão mudar, este produto muda junto) ou “Personalizar” (cria uma cópia só deste produto, que você pode alterar à vontade).'),
+      h('p', { class: 'afield__hint' }, 'A forma de entrega vale para todos os produtos (configure em Padrões dos produtos → Entrega). Em cada item abaixo escolha “Usar padrão” (segue o que está em Padrões dos produtos — se o padrão mudar, este produto muda junto) ou “Personalizar” (cria uma cópia só deste produto, que você pode alterar à vontade).'),
       optionsBox),
     h('div', { class: 'admin-savebar' },
       h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => { if (!dirty || window.confirm('Descartar as alterações deste produto?')) go('products'); } }, 'Cancelar'),
@@ -959,6 +1077,7 @@ function editProduct(index) {
 
   function save() {
     syncImages();
+    syncVideos();
     p.id = slugify(p.id);
     cleanOptions(p.options);
     const errors = [];
@@ -1026,6 +1145,9 @@ function defaults() {
   if (!Array.isArray(d.widths)) d.widths = [];
   if (d.widthsAddPer !== 'pair') d.widthsAddPer = 'unit';
   d.engraving = { enabled: true, maxLength: 20, perPiece: true, price: null, pricePer: 'unit', ...(d.engraving || {}) };
+  d.delivery = d.delivery || {};
+  d.delivery.pickup = { enabled: true, label: 'Retirar na loja', description: 'Você retira a peça pronta na nossa loja.', ...(d.delivery.pickup || {}) };
+  d.delivery.ship = { enabled: true, label: 'Combinar envio pelo WhatsApp', description: 'Combinamos com você a forma e o valor do envio.', ...(d.delivery.ship || {}) };
   d.finishes.forEach((f) => { if (f.per !== 'pair') f.per = 'unit'; });
   return d;
 }
@@ -1278,6 +1400,18 @@ function defaultsView() {
       h('p', { class: 'afield__hint' }, `${prods.filter((p) => optionMode(p.options?.widths, { allowNone: true }) === 'default' && p.options?.widths !== undefined).length} de ${prods.length} produtos usam este padrão. A largura só aparece nos produtos em que o campo “Largura” estiver ligado.`),
       sizeTable({ list: d.widths }, changed, null, d, 'widthsAddPer', WIDTH_TEXTS)),
     panel('Acabamentos padrão', count('finishes'), finishRepeater(finHolder, onFin)),
+    panel('Entrega (todos os produtos)',
+      h('p', { class: 'afield__hint' }, 'O cliente escolhe a forma de entrega em cada item do pedido. Desligue uma opção para ela não aparecer; se só uma estiver ligada, ela é selecionada automaticamente.'),
+      form(d, [
+        { type: 'heading', label: 'Retirada na loja' },
+        { type: 'checkbox', path: 'delivery.pickup.enabled', label: 'Oferecer esta opção', wide: true },
+        { type: 'text', path: 'delivery.pickup.label', label: 'Nome da opção', placeholder: 'Retirar na loja' },
+        { type: 'text', path: 'delivery.pickup.description', label: 'Explicação curta', placeholder: 'Você retira a peça pronta na nossa loja.' },
+        { type: 'heading', label: 'Envio' },
+        { type: 'checkbox', path: 'delivery.ship.enabled', label: 'Oferecer esta opção', wide: true },
+        { type: 'text', path: 'delivery.ship.label', label: 'Nome da opção', placeholder: 'Combinar envio pelo WhatsApp' },
+        { type: 'text', path: 'delivery.ship.description', label: 'Explicação curta', placeholder: 'Combinamos com você a forma e o valor do envio.' },
+      ], changed)),
     panel('Gravação padrão', count('engraving'), engravingForm(d.engraving, changed)));
 }
 
@@ -1418,7 +1552,7 @@ function publishPanel() {
         h('p', {}, 'Serão publicados:'),
         h('ul', { class: 'publish-list' },
           files.map((f) => h('li', {}, icon('list'), h('code', {}, f.label))),
-          images.map((im) => h('li', {}, icon('upload'), h('code', {}, im.target), h('span', { class: 'muted small' }, ` (${Math.round((im.size || 0) / 1024)} KB)`))))),
+          images.map((im) => h('li', {}, icon('upload'), h('code', {}, im.target), h('span', { class: 'muted small' }, ` (${formatSize(im.size)})`))))),
     !connected ? h('div', { class: 'notice notice--warn' }, icon('alert'), h('p', {}, 'Conecte o repositório do GitHub (logo abaixo) para publicar direto pelo painel.')) : null,
     nothing ? null : h('div', { class: 'field' }, h('label', { class: 'field__label' }, 'Descrição desta publicação'), msg),
     nothing ? null : h('div', { class: 'admin-actions' }, btn, h('button', { class: 'btn btn--ghost', type: 'button', onclick: openPreview }, icon('eye'), 'Ver prévia antes')),
@@ -1428,7 +1562,10 @@ function publishPanel() {
 function defaultCommitMessage(files, images) {
   const names = { store: 'informações da empresa', products: 'produtos', categories: 'categorias', testimonials: 'depoimentos' };
   const parts = files.map((f) => names[f.key]);
-  if (images.length) parts.push(`${images.length} ${images.length === 1 ? 'imagem' : 'imagens'}`);
+  const vids = images.filter((im) => /^assets\/videos\//.test(im.target)).length;
+  const pics = images.length - vids;
+  if (pics) parts.push(`${pics} ${pics === 1 ? 'imagem' : 'imagens'}`);
+  if (vids) parts.push(`${vids} ${vids === 1 ? 'vídeo' : 'vídeos'}`);
   return `Atualização pelo painel: ${parts.join(', ') || 'site'}`;
 }
 
@@ -1461,7 +1598,7 @@ async function publish(message, progress, btn) {
       const blob = pendingFiles.get(im.target) || await pendingBlobs.get(im.target);
       if (blob) out.push({ path: im.target, content: blob }); else missing.push(im.file);
     }
-    if (missing.length) throw new Error(`Não encontrei estas fotos neste navegador: ${missing.join(', ')}. Escolha-as novamente e publique.`);
+    if (missing.length) throw new Error(`Não encontrei estes arquivos (fotos/vídeos) neste navegador: ${missing.join(', ')}. Escolha-as novamente e publique.`);
 
     if (files.some((f) => f.key === 'store')) {
       say('Atualizando título, compartilhamento e tema (HTML)…');
@@ -1656,7 +1793,7 @@ function instructionsText() {
     ...DATA_KEYS.map((k) => `   - ${FILE_LABEL[k]}${changedKeys().includes(k) ? '  (ALTERADO)' : ''}`),
   ];
   if (meta.pendingImages.length) {
-    lines.push('', '2) Copie estas imagens para o projeto (mesmo nome e pasta):');
+    lines.push('', '2) Copie estas imagens/vídeos para o projeto (mesmo nome e pasta):');
     meta.pendingImages.forEach((p) => lines.push(`   - ${p.file}  →  ${p.target}`));
   }
   lines.push('', `${meta.pendingImages.length ? '3' : '2'}) Faça o commit no GitHub. Em 1–2 minutos o site é atualizado.`);

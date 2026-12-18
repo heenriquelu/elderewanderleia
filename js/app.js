@@ -11,7 +11,7 @@ import { initThemeToggle, syncThemeSettings } from './theme.js';
 import { initCatalog } from './catalog.js';
 import { initProduct, openProduct, closeProduct, isProductOpen, currentProductId } from './product.js';
 import { initCart, openCart, isCartOpen, closeCart } from './cart.js';
-import { renderHero, renderAbout, renderHowTo, renderStore, renderTestimonials, renderContact, renderFooter, setLogo, renderSizing, renderFaq } from './sections.js';
+import { renderHero, renderAbout, renderHowTo, renderStore, renderTestimonials, renderContact, renderFooter, setLogo, renderSizing, renderFaq, renderPayment } from './sections.js';
 
 const ctx = {};
 let adminModule = null;
@@ -35,6 +35,7 @@ async function boot() {
   syncThemeSettings(ctx.store.settings);
   setLogo(ctx.store);
   renderHero($('[data-render="hero"]'), ctx.store);
+  renderPayment($('[data-render="payment"]'), ctx.store);
   renderAbout($('[data-render="about"]'), ctx.store);
   renderHowTo($('[data-render="howto"]'), ctx.store);
   renderSizing($('[data-render="sizing"]'), ctx.store);

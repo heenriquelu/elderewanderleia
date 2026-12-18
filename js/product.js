@@ -1,7 +1,7 @@
 /* Detalhes do produto: modal com galeria, visualização ampliada (lightbox)
    e configurador de personalização. */
 import { CONFIG } from './config.js';
-import { $, $$, h, icon, img, lockScroll, unlockScroll, trapFocus, focusFirst, toast, copyText, clone, prefersReducedMotion, formatCurrency } from './utils.js';
+import { $, $$, h, icon, img, assetUrl, lockScroll, unlockScroll, trapFocus, focusFirst, toast, copyText, clone, prefersReducedMotion, formatCurrency } from './utils.js';
 import { AVAILABILITY_LABEL, UNKNOWN_SIZE, priceDisplay, sizeLabel, addLabel, itemUnitPrice, isPriced } from './order.js';
 import { addItem, updateItem, openCart } from './cart.js';
 import { whatsappLink } from './whatsapp.js';
@@ -160,20 +160,76 @@ async function shareProduct(product) {
   toast(ok ? 'Link do produto copiado.' : 'Não foi possível copiar. Link: ' + url, ok ? 'success' : 'info', 5000);
 }
 
-/* ---------------------------------------------------------------- galeria */
+/* ---------------------------------------------------------------- galeria
+   Itens da galeria: fotos (product.images) seguidas dos vídeos (product.videos).
+   - vídeo curto ("file"): toca sozinho, sem som e em loop quando aparece na tela;
+   - YouTube/Vimeo ("youtube"): capa com ▶; o player só carrega ao abrir. */
+export function galleryItems(product) {
+  return [
+    ...product.images.map((image) => ({ ...image, kind: 'image' })),
+    ...(product.videos || []).map((v) => (v.type === 'file'
+      ? { kind: 'video', src: v.src, poster: v.poster, title: v.title, width: v.width, height: v.height }
+      : { kind: 'embed', embed: v.embed, url: v.url, thumb: v.thumb, title: v.title, provider: v.provider, vertical: v.vertical })),
+  ];
+}
+
+const itemLabel = (it) => (it.kind === 'image' ? 'foto' : 'vídeo');
+
+function videoThumb(it, cls) {
+  if (it.kind === 'video') {
+    return it.poster?.src
+      ? img({ ...it.poster, alt: '' }, { cls })
+      : Object.assign(h('video', { class: cls, src: `${assetUrl(it.src)}#t=0.5`, muted: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' }), { muted: true });
+  }
+  // a capa "hqdefault" do YouTube vem com faixas pretas (4:3): o recorte esconde as faixas
+  return it.thumb ? img({ src: it.thumb, alt: '' }, { cls: `${cls} ${it.vertical ? '' : 'is-letterboxed'}` }) : h('div', { class: `img-placeholder ${cls}` }, icon('video'));
+}
+
+function slideContent(it, i) {
+  if (it.kind === 'image') return [img(it, { cls: 'gallery__img', eager: i === 0 }), h('span', { class: 'gallery__zoom' }, icon('zoom'))];
+  if (it.kind === 'video') {
+    const v = h('video', {
+      class: 'gallery__img gallery__video', src: assetUrl(it.src), poster: it.poster?.src ? assetUrl(it.poster.src) : null,
+      muted: true, loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true', disablepictureinpicture: true,
+    });
+    v.muted = true; // garante o autoplay no iOS
+    return [v, h('span', { class: 'gallery__zoom' }, icon('play'))];
+  }
+  return [
+    videoThumb(it, 'gallery__img'),
+    h('span', { class: 'gallery__playbig' }, icon('play')),
+  ];
+}
+
 function gallery(product) {
-  const images = product.images;
+  const items = galleryItems(product);
   const wrap = h('div', { class: 'gallery' });
-  if (!images.length) {
+  if (!items.length) {
     wrap.append(h('div', { class: 'gallery__main' }, img(null, { cls: 'gallery__img' })));
     return wrap;
   }
-  const track = h('div', { class: 'gallery__track', tabindex: '0', 'aria-label': 'Fotos do produto. Use as setas para navegar.' });
-  images.forEach((image, i) => {
-    track.append(h('button', { class: 'gallery__slide', type: 'button', 'aria-label': `Ampliar foto ${i + 1} de ${images.length}`, onclick: () => openLightbox(images, i) },
-      img(image, { cls: 'gallery__img', eager: i === 0 }),
-      h('span', { class: 'gallery__zoom' }, icon('zoom'))));
+  const many = items.length > 1;
+  const reduce = prefersReducedMotion();
+  const track = h('div', { class: 'gallery__track', tabindex: '0', 'aria-label': 'Fotos e vídeos do produto. Use as setas para navegar.' });
+  items.forEach((it, i) => {
+    const verb = it.kind === 'image' ? 'Ampliar' : 'Assistir';
+    track.append(h('button', { class: `gallery__slide gallery__slide--${it.kind}`, type: 'button', 'aria-label': `${verb} ${itemLabel(it)} ${i + 1} de ${items.length}${it.title ? `: ${it.title}` : ''}`, onclick: () => openLightbox(items, i) },
+      ...slideContent(it, i)));
   });
+
+  // vídeos curtos: tocam só enquanto estão visíveis (economiza dados e bateria)
+  const videos = [...track.querySelectorAll('video.gallery__video')];
+  if (videos.length && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.target.isConnected) { io.unobserve(e.target); return; }
+        if (e.isIntersecting && !lightboxOpen()) e.target.play().catch(() => {});
+        else e.target.pause();
+      });
+    }, { threshold: 0.6 });
+    videos.forEach((v) => io.observe(v));
+  }
+
   const credit = h('p', { class: 'gallery__credit' });
   const thumbs = h('div', { class: 'gallery__thumbs', role: 'tablist', 'aria-label': 'Miniaturas' });
   const dots = h('div', { class: 'gallery__dots', 'aria-hidden': 'true' });
@@ -182,17 +238,20 @@ function gallery(product) {
     active = i;
     $$('.gallery__thumb', thumbs).forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
     $$('span', dots).forEach((d, k) => d.classList.toggle('is-active', k === i));
-    credit.textContent = images[i]?.credit || '';
+    const it = items[i];
+    credit.textContent = (it?.kind === 'image' ? it.credit : it?.title) || '';
   };
   const goTo = (i) => {
-    const n = (i + images.length) % images.length;
-    track.scrollTo({ left: track.clientWidth * n, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    const n = (i + items.length) % items.length;
+    track.scrollTo({ left: track.clientWidth * n, behavior: reduce ? 'auto' : 'smooth' });
     setActive(n);
   };
-  if (images.length > 1) {
-    images.forEach((image, i) => {
-      thumbs.append(h('button', { class: 'gallery__thumb', type: 'button', role: 'tab', 'aria-label': `Foto ${i + 1}`, onclick: () => goTo(i) }, img(image, { cls: 'gallery__thumb-img' })));
-      dots.append(h('span'));
+  if (many) {
+    items.forEach((it, i) => {
+      thumbs.append(h('button', { class: `gallery__thumb ${it.kind !== 'image' ? 'gallery__thumb--video' : ''}`, type: 'button', role: 'tab', 'aria-label': `${it.kind === 'image' ? 'Foto' : 'Vídeo'} ${i + 1}`, onclick: () => goTo(i) },
+        it.kind === 'image' ? img(it, { cls: 'gallery__thumb-img' }) : videoThumb(it, 'gallery__thumb-img'),
+        it.kind !== 'image' ? h('span', { class: 'gallery__thumb-play', 'aria-hidden': 'true' }, icon('play')) : null));
+      dots.append(h('span', { class: it.kind !== 'image' ? 'is-video' : null }));
     });
   }
   track.addEventListener('scroll', () => {
@@ -204,10 +263,10 @@ function gallery(product) {
     if (e.key === 'ArrowLeft') { goTo(active - 1); e.preventDefault(); }
   });
   const main = h('div', { class: 'gallery__main' }, track);
-  if (images.length > 1) {
+  if (many) {
     main.append(
-      h('button', { class: 'icon-btn gallery__nav gallery__nav--prev', type: 'button', 'aria-label': 'Foto anterior', onclick: () => goTo(active - 1) }, icon('left')),
-      h('button', { class: 'icon-btn gallery__nav gallery__nav--next', type: 'button', 'aria-label': 'Próxima foto', onclick: () => goTo(active + 1) }, icon('right')),
+      h('button', { class: 'icon-btn gallery__nav gallery__nav--prev', type: 'button', 'aria-label': 'Anterior', onclick: () => goTo(active - 1) }, icon('left')),
+      h('button', { class: 'icon-btn gallery__nav gallery__nav--next', type: 'button', 'aria-label': 'Próximo', onclick: () => goTo(active + 1) }, icon('right')),
       dots);
   }
   wrap.append(main, thumbs, credit);
@@ -215,28 +274,51 @@ function gallery(product) {
   return wrap;
 }
 
-/* ---------------------------------------------------------------- lightbox */
+/* ---------------------------------------------------------------- lightbox
+   Aceita fotos ({ src, alt }) e itens de vídeo da galeria ({ kind: 'video' | 'embed' }). */
 let lb;
 function lightboxOpen() {
   return lb && !lb.root.hidden;
 }
+
+function lightboxMedia(it) {
+  if (it.kind === 'video') {
+    const v = h('video', {
+      class: 'lightbox__img lightbox__video', src: assetUrl(it.src), poster: it.poster?.src ? assetUrl(it.poster.src) : null,
+      controls: true, loop: true, playsinline: true, preload: 'auto', 'aria-label': it.title || 'Vídeo do produto',
+    });
+    // tenta com som (o clique do visitante permite); se o navegador bloquear, toca sem som
+    requestAnimationFrame(() => v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }));
+    return v;
+  }
+  if (it.kind === 'embed') {
+    return h('div', { class: `lightbox__embed ${it.vertical ? 'lightbox__embed--vertical' : ''}` },
+      h('iframe', {
+        src: it.embed, title: it.title || 'Vídeo do produto', allowfullscreen: true,
+        allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',
+        referrerpolicy: 'strict-origin-when-cross-origin',
+      }));
+  }
+  return img(it, { cls: 'lightbox__img', eager: true });
+}
+
 export function openLightbox(images, start = 0, { caption = null } = {}) {
   if (!images.length) return;
   if (!lb) {
     const root = h('div', { class: 'lightbox', hidden: true, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Visualização ampliada' });
     const figure = h('figure', { class: 'lightbox__figure' });
     const counter = h('p', { class: 'lightbox__counter', 'aria-live': 'polite' });
-    const prev = h('button', { class: 'icon-btn lightbox__nav lightbox__nav--prev', type: 'button', 'aria-label': 'Imagem anterior' }, icon('left'));
-    const next = h('button', { class: 'icon-btn lightbox__nav lightbox__nav--next', type: 'button', 'aria-label': 'Próxima imagem' }, icon('right'));
+    const prev = h('button', { class: 'icon-btn lightbox__nav lightbox__nav--prev', type: 'button', 'aria-label': 'Anterior' }, icon('left'));
+    const next = h('button', { class: 'icon-btn lightbox__nav lightbox__nav--next', type: 'button', 'aria-label': 'Próximo' }, icon('right'));
     const close = h('button', { class: 'icon-btn lightbox__close', type: 'button', 'aria-label': 'Fechar visualização ampliada' }, icon('close'));
     root.append(figure, counter, prev, next, close);
     document.body.append(root);
     lb = { root, figure, counter, prev, next, close, images: [], index: 0, caption: null, lastFocus: null };
     const show = (i) => {
       lb.index = (i + lb.images.length) % lb.images.length;
-      const image = lb.images[lb.index];
-      const cap = lb.caption ? lb.caption(lb.index) : (image.credit || image.alt || '');
-      lb.figure.replaceChildren(img(image, { cls: 'lightbox__img', eager: true }), cap ? h('figcaption', {}, cap) : '');
+      const item = lb.images[lb.index];
+      const cap = lb.caption ? lb.caption(lb.index) : (item.kind && item.kind !== 'image' ? item.title : (item.credit || item.alt)) || '';
+      lb.figure.replaceChildren(lightboxMedia(item), cap ? h('figcaption', {}, cap) : '');
       lb.counter.textContent = lb.images.length > 1 ? `${lb.index + 1} / ${lb.images.length}` : '';
       lb.prev.hidden = lb.next.hidden = lb.images.length < 2;
     };
@@ -247,13 +329,13 @@ export function openLightbox(images, start = 0, { caption = null } = {}) {
     root.addEventListener('click', (e) => { if (e.target === root || e.target === figure) closeLightbox(); });
     root.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); closeLightbox(); }
-      else if (e.key === 'ArrowRight') show(lb.index + 1);
-      else if (e.key === 'ArrowLeft') show(lb.index - 1);
+      else if (e.key === 'ArrowRight' && e.target.tagName !== 'VIDEO') show(lb.index + 1);
+      else if (e.key === 'ArrowLeft' && e.target.tagName !== 'VIDEO') show(lb.index - 1);
       trapFocus(root, e);
     });
-    // gesto de arrastar (celular)
+    // gesto de arrastar (celular) — ignorado sobre os controles do vídeo
     let startX = null;
-    root.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    root.addEventListener('pointerdown', (e) => { startX = e.target.closest('video, iframe') ? null : e.clientX; });
     root.addEventListener('pointerup', (e) => {
       if (startX === null) return;
       const dx = e.clientX - startX;
@@ -266,6 +348,9 @@ export function openLightbox(images, start = 0, { caption = null } = {}) {
   lb.lastFocus = document.activeElement;
   lb.root.hidden = false;
   lockScroll();
+  // pausa os vídeos da galeria e lembra quais estavam tocando, para retomar ao fechar
+  lb.resume = [...document.querySelectorAll('video.gallery__video')].filter((v) => !v.paused);
+  lb.resume.forEach((v) => v.pause());
   lb.show(start);
   requestAnimationFrame(() => { lb.root.classList.add('is-open'); lb.close.focus(); });
 }
@@ -273,6 +358,9 @@ function closeLightbox() {
   if (!lightboxOpen()) return;
   lb.root.classList.remove('is-open');
   lb.root.hidden = true;
+  lb.figure.replaceChildren(); // para vídeo/YouTube que estiver tocando
+  (lb.resume || []).forEach((v) => { if (v.isConnected) v.play().catch(() => {}); });
+  lb.resume = [];
   unlockScroll();
   lb.lastFocus?.focus({ preventScroll: true });
 }
@@ -297,6 +385,7 @@ function initialState(product, editItem) {
     type,
     quantity: 1,
     finish: o.finishes.length === 1 ? o.finishes[0].id : '',
+    delivery: o.delivery.length === 1 ? o.delivery[0].id : '',
     pieces: type === 'pair' ? [emptyPiece(product), emptyPiece(product)] : [emptyPiece(product)],
     sharedEngrave: false,
     sharedEngraving: '',
@@ -394,6 +483,22 @@ function configurator(product, editItem) {
       parts.push(h('div', { class: 'piece piece--plain' }, engravingFields('eng-shared', state, 'sharedEngrave', 'sharedEngraving', label)));
     }
 
+    // Entrega
+    if (o.delivery.length) {
+      const addr = ctx.store.address || {};
+      const pickupInfo = !addr.demo && addr.street ? `${addr.street}${addr.district ? ` – ${addr.district}` : ''}${addr.city ? `, ${addr.city}` : ''}${addr.state ? `/${addr.state}` : ''}` : '';
+      parts.push(h('fieldset', { class: 'field', 'data-field': 'delivery' },
+        h('legend', { class: 'field__label' }, 'Entrega ', h('span', { class: 'req' }, '*')),
+        h('div', { class: 'delivery-opts' }, o.delivery.map((d) => h('label', { class: 'delivery-opt' },
+          h('input', { type: 'radio', name: 'delivery', value: d.id, checked: state.delivery === d.id, onchange: () => { state.delivery = d.id; clearError('delivery'); } }),
+          h('span', { class: 'delivery-opt__body' },
+            icon(d.id === 'pickup' ? 'store' : 'whatsapp'),
+            h('span', {}, h('strong', {}, d.label),
+              d.description ? h('small', {}, d.description) : null,
+              d.id === 'pickup' && pickupInfo ? h('small', {}, icon('pin'), pickupInfo) : null))))),
+        h('p', { class: 'field__error', id: 'err-delivery' })));
+    }
+
     // Quantidade
     parts.push(h('div', { class: 'field field--inline' },
       h('label', { class: 'field__label', for: 'qty' }, state.type === 'pair' ? 'Quantidade de pares' : 'Quantidade'),
@@ -413,8 +518,9 @@ function configurator(product, editItem) {
       parts.push(h('p', { class: 'notice notice--soft' }, icon('info'), h('span', {}, 'Este produto está indisponível no momento. Fale conosco pelo WhatsApp para verificar alternativas.')));
     }
     parts.push(h('div', { class: 'configurator__actions' },
-      h('button', { class: 'btn btn--primary btn--block', type: 'submit', disabled: unavailable }, icon(editItem ? 'check' : 'plus'), editItem ? 'Salvar alterações' : 'Adicionar ao pedido'),
-      h('p', { class: 'configurator__note' }, 'Nenhum pagamento é feito no site. O valor é confirmado pelo WhatsApp.')));
+      h('div', { class: 'pay-note', role: 'note' }, icon('info'),
+        h('p', {}, h('strong', {}, 'Nenhum pagamento é feito pelo site.'), ' O pagamento e a entrega são combinados pelo WhatsApp, depois que você enviar o pedido.')),
+      h('button', { class: 'btn btn--primary btn--block', type: 'submit', disabled: unavailable }, icon(editItem ? 'check' : 'plus'), editItem ? 'Salvar alterações' : 'Adicionar ao pedido')));
     form.replaceChildren(...parts);
     updatePrice();
   };
@@ -477,6 +583,7 @@ function configurator(product, editItem) {
     $$('.field__error', form).forEach((el) => { el.textContent = ''; });
     const messages = [];
     if (o.finishes.length && !state.finish) { setError('finish', 'Escolha um acabamento.'); messages.push('Escolha o acabamento.'); }
+    if (o.delivery.length && !o.delivery.some((d) => d.id === state.delivery)) { setError('delivery', 'Escolha como prefere receber.'); messages.push('Escolha a forma de entrega.'); }
     state.pieces.forEach((pc, i) => {
       if (!pc.size) { setError(`size-${i}`, 'Selecione a numeração.'); messages.push(state.pieces.length > 1 ? `Informe a numeração da aliança ${i + 1}.` : 'Informe a numeração.'); }
       if (o.widths.length && !o.widths.some((w) => w.width === pc.width)) { setError(`width-${i}`, 'Selecione a largura.'); messages.push(state.pieces.length > 1 ? `Informe a largura da aliança ${i + 1}.` : 'Informe a largura.'); }
@@ -503,6 +610,7 @@ function configurator(product, editItem) {
       finish: state.finish || '',
       pieces,
       engravingShared: o.engraving.enabled && !perPiece() && state.type === 'pair',
+      delivery: state.delivery || '',
       notes: (state.notes || '').trim(),
       snapshot: { name: product.name, image: product.images[0]?.src || '' },
     };

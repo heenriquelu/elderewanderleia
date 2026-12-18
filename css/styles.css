@@ -516,3 +516,22 @@ body.has-preview main { padding-top: 0; }
 .video__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem 1rem 0.75rem; text-align: left; font-weight: 600; font-size: 0.95rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); }
 .video__caption small { font-weight: 400; opacity: 0.8; }
 .video-link { justify-self: start; }
+
+/* ---------------------------------------------------------- Faixa de pagamento */
+.paystrip { padding-block: clamp(2rem, 5vw, 3rem); background: var(--surface); border-block: 1px solid var(--line-strong); }
+.paystrip__head { display: flex; gap: 1rem; align-items: flex-start; max-width: 820px; }
+.paystrip__badge { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--on-gold); }
+[data-theme="light"] .paystrip__badge { background: #8a6a2e; color: #fff; }
+.paystrip__badge svg { width: 26px; height: 26px; }
+.paystrip .eyebrow { margin-bottom: 0.3rem; }
+.paystrip__title { font-family: var(--font-display); font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.1; margin: 0 0 0.5rem; }
+.paystrip__text { margin: 0; color: var(--text-muted); font-size: 1.02rem; }
+.paystrip__steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem; }
+.paystrip__step { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: start; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+.paystrip__num { position: absolute; top: 0.6rem; right: 0.85rem; font-size: 0.75rem; font-weight: 700; color: var(--text-soft); }
+.paystrip__icon { color: var(--gold-text); margin-top: 2px; }
+.paystrip__step h3 { margin: 0 0 0.2rem; font-size: 1rem; }
+.paystrip__step p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+@media (min-width: 760px) {
+  .paystrip__steps { grid-template-columns: repeat(3, 1fr); }
+}

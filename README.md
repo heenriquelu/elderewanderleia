@@ -57,6 +57,7 @@ Ao trocar pelas fotos reais, apague esses arquivos e os créditos deixam de apar
 │   │   ├── hero/         Foto principal do topo
 │   │   ├── about/        Fotos da seção "Sobre"
 │   │   └── og-image.jpg  Imagem de compartilhamento (WhatsApp, Facebook…)
+│   ├── videos/products/  Vídeos curtos dos produtos (MP4, até 25 MB cada)
 │   ├── logo/             Logotipos
 │   └── icons/            Favicon e ícones
 ├── css/
@@ -137,6 +138,14 @@ As fotos escolhidas no computador ou no celular são **otimizadas automaticament
 (até 1600 px, formato WebP) antes do envio. Se a aba fechar antes de publicar, elas ficam
 guardadas no navegador.
 
+**Vídeos dos produtos** (Produtos → editar → Vídeos). Aparecem na galeria, depois das fotos:
+- **Vídeo curto**: arquivo MP4 de até **25 MB** enviado ao site (ideal: 5–30 s, 720p/1080p).
+  Toca sozinho, sem som e em loop; ao clicar abre ampliado, com som e controles. O painel não
+  recomprime o vídeo: se passar de 25 MB, encurte ou exporte em resolução menor (ex.: CapCut).
+  Vídeos HEVC do iPhone podem não abrir em todos os navegadores: use “Mais compatível” em
+  Ajustes → Câmera → Formatos, ou exporte em MP4 (H.264). A capa é gerada automaticamente.
+- **Link do YouTube/Vimeo**: para vídeos longos. O player só carrega quando o visitante clica.
+
 ### Conectar o painel ao GitHub (uma vez por aparelho)
 O painel precisa de um **token de acesso** do GitHub para gravar no repositório:
 
@@ -211,6 +220,7 @@ vira o link `#produto-<id>`) e ajuste:
 | `category` | `id` de uma categoria em `categories.json` |
 | `availability` | `available`, `on-demand` ou `unavailable` |
 | `images` | lista de fotos. A primeira é a principal. Informe `width` e `height` |
+| `videos` | lista de vídeos (após as fotos): `{ "type": "file", "src": "assets/videos/products/x.mp4", "poster": { "src": "..." }, "title": "" }` ou `{ "type": "youtube", "url": "https://youtu.be/...", "title": "" }` |
 | `options.allowUnit` / `allowPair` | permite unidade e/ou par |
 | `options.sizes` | `"default"` (usa o padrão) ou `{ "mode": "custom", "list": [{ "size": "14", "add": null }], "allowUnknownSize": true }` |
 | `options.widths` | largura em mm. Ausente ou `{ "mode": "none" }` = não exibe. `"default"` usa o padrão. `{ "mode": "custom", "list": [{ "width": "4", "add": null }], "addPer": "unit" }` |
@@ -218,6 +228,16 @@ vira o link `#produto-<id>`) e ajuste:
 | `options.engraving` | `"default"`, `{ "mode": "none" }` ou `{ "mode": "custom", "enabled": true, "maxLength": 20, "perPiece": true, "price": 15 }` |
 | `pricing` | `{ "mode": "consult", "label": "" }` (sem preço) ou `{ "mode": "price", "unit": 300, "pair": 550 }` |
 | `active`, `featured`, `demo` | ativo no site, destaque, selo "Demonstração" |
+
+**Entrega:** cada item do pedido tem o campo obrigatório "Entrega", com as opções
+"Retirar na loja" e "Combinar envio pelo WhatsApp". As opções valem para todos os produtos e
+são configuradas em `productDefaults.delivery` (ou **Painel → Padrões dos produtos →
+Entrega**): cada uma pode ser desligada e ter nome e explicação próprios. A entrega
+escolhida vai na mensagem do WhatsApp e no código de verificação.
+
+**Aviso de pagamento:** "Nenhum pagamento é feito pelo site" aparece na tela de cada produto
+(acima do botão de adicionar), no carrinho e na faixa **"Pagamento e entrega"**, logo abaixo
+do topo do site (`store.json → paymentInfo`, editável em **Informações da empresa**).
 
 **Largura (mm):** funciona como a numeração. Cada aliança do par tem a sua largura, cada
 largura pode ter acréscimo (por unidade ou por par) e o padrão fica em
