@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "demo": true,
+  "demo": false,
   "_aviso": "DADOS DE DEMONSTRAÇÃO: endereço, horários, WhatsApp e Instagram são fictícios. Substitua pelo painel (#admin).",
   "company": {
     "name": "Elder & Wanderléia Alianças",
@@ -31,7 +31,7 @@
     "email": ""
   },
   "address": {
-    "demo": true,
+    "demo": false,
     "street": "Av. Orquídea - Número 308",
     "district": "Bom Jardim",
     "city": "Ipatinga",
