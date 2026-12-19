@@ -2,352 +2,99 @@
   "schemaVersion": 1,
   "products": [
     {
-      "id": "alianca-001",
-      "demo": true,
-      "active": true,
-      "featured": true,
-      "order": 1,
-      "createdAt": "2026-12-17",
-      "name": "Aliança Moeda Antiga — Tradicional",
+      "id": "alianca-tradicional-8mm",
+      "name": "Aliança tradicional 8mm",
       "category": "aliancas",
-      "shortDescription": "Produto de demonstração: aliança lisa e confortável, vendida por unidade ou em par.",
-      "description": "PRODUTO DE DEMONSTRAÇÃO. Este cadastro serve para testar o catálogo e o carrinho: permite pedido por unidade ou em par, numeração separada para cada aliança e gravação individual em cada peça. Descrição, fotos e opções reais serão definidas pela empresa.",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-19",
+      "shortDescription": "Aliança tradicional(abaulada)",
+      "description": "Par de alianças tradicionais!",
       "highlights": [
-        "Unidade ou par",
-        "Gravação individual",
-        "Feita à mão"
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar,só limpar!"
       ],
-      "availability": "available",
+      "availability": "on-demand",
       "images": [
         {
-          "src": "assets/images/products/demo-alianca-1.webp",
-          "alt": "Par de alianças sobre mesa de madeira (foto ilustrativa)",
-          "width": 1600,
-          "height": 1200,
-          "credit": "Foto ilustrativa: Wikimedia Commons — domínio público (CC0)"
-        },
-        {
-          "src": "assets/images/products/demo-alianca-2.webp",
-          "alt": "Noiva segurando par de alianças (foto ilustrativa)",
-          "width": 1600,
-          "height": 1067,
-          "credit": "Foto ilustrativa: Unsplash via Wikimedia Commons — CC0"
-        },
-        {
-          "src": "assets/images/products/demo-alianca-3.webp",
-          "alt": "Alianças sobre livro aberto (foto ilustrativa)",
-          "width": 1600,
-          "height": 1067,
-          "credit": "Foto ilustrativa: Unsplash via Wikimedia Commons — CC0"
+          "src": "assets/images/products/1001370262-oqhj.webp",
+          "width": 1080,
+          "height": 1383
         }
       ],
+      "videos": [],
       "specs": [
         {
-          "label": "Matéria-prima",
-          "value": "Moeda antiga (demonstração)"
-        },
-        {
-          "label": "Largura",
-          "value": "A definir (demonstração)"
+          "label": "Abaulada/tradicional 8mm",
+          "value": "$210"
         }
       ],
-      "additionalInfo": "Informações adicionais de demonstração. Prazos e valores são confirmados pelo WhatsApp.",
+      "additionalInfo": "Belo par de alianças tradicionais,redondinhas com 8mm de largura!",
       "options": {
         "allowUnit": true,
         "allowPair": true,
         "notes": true,
         "sizes": "default",
         "widths": "default",
-        "finishes": "default",
+        "finishes": {
+          "mode": "none"
+        },
         "engraving": "default"
       },
       "pricing": {
         "mode": "price",
-        "label": "Consulte pelo WhatsApp",
-        "unit": 70,
-        "pair": 140
-      }
-    },
-    {
-      "id": "anel-001",
-      "demo": true,
-      "active": true,
-      "featured": true,
-      "order": 2,
-      "createdAt": "2026-12-17",
-      "name": "Anel Moeda Antiga — Clássico",
-      "category": "aneis",
-      "shortDescription": "Produto de demonstração: anel em que a inscrição da moeda fica aparente.",
-      "description": "PRODUTO DE DEMONSTRAÇÃO. Vendido somente por unidade, com uma única numeração e gravação interna opcional de até 15 caracteres. Descrição, fotos e opções reais serão definidas pela empresa.",
-      "highlights": [
-        "Somente unidade",
-        "Inscrição aparente",
-        "Gravação interna"
-      ],
-      "availability": "available",
-      "images": [
-        {
-          "src": "assets/images/products/demo-anel-moeda-1.webp",
-          "alt": "Anel feito de moeda com inscrição aparente (foto ilustrativa)",
-          "width": 1023,
-          "height": 1024,
-          "credit": "Foto ilustrativa: jumpinjimmyjava / Flickr — CC BY 2.0"
-        },
-        {
-          "src": "assets/images/products/demo-anel-moeda-2.webp",
-          "alt": "Anel de moeda visto de lado (foto ilustrativa)",
-          "width": 1024,
-          "height": 1024,
-          "credit": "Foto ilustrativa: jumpinjimmyjava / Flickr — CC BY 2.0"
-        }
-      ],
-      "specs": [
-        {
-          "label": "Matéria-prima",
-          "value": "Moeda antiga (demonstração)"
-        }
-      ],
-      "additionalInfo": "",
-      "options": {
-        "allowUnit": true,
-        "allowPair": false,
-        "sizes": {
-          "mode": "custom",
-          "list": [
-            {
-              "size": "12",
-              "add": null
-            },
-            {
-              "size": "13",
-              "add": null
-            },
-            {
-              "size": "14",
-              "add": null
-            },
-            {
-              "size": "15",
-              "add": null
-            },
-            {
-              "size": "16",
-              "add": null
-            },
-            {
-              "size": "17",
-              "add": null
-            },
-            {
-              "size": "18",
-              "add": null
-            },
-            {
-              "size": "19",
-              "add": null
-            },
-            {
-              "size": "20",
-              "add": null
-            },
-            {
-              "size": "21",
-              "add": null
-            },
-            {
-              "size": "22",
-              "add": null
-            },
-            {
-              "size": "23",
-              "add": null
-            },
-            {
-              "size": "24",
-              "add": null
-            },
-            {
-              "size": "25",
-              "add": null
-            },
-            {
-              "size": "26",
-              "add": null
-            },
-            {
-              "size": "27",
-              "add": null
-            },
-            {
-              "size": "28",
-              "add": null
-            },
-            {
-              "size": "29",
-              "add": null
-            },
-            {
-              "size": "30",
-              "add": null
-            }
-          ],
-          "allowUnknownSize": true,
-          "addPer": "unit"
-        },
-        "finishes": {
-          "mode": "custom",
-          "list": [
-            {
-              "id": "polido",
-              "label": "Polido (brilho)",
-              "add": null,
-              "per": "unit"
-            },
-            {
-              "id": "envelhecido",
-              "label": "Envelhecido",
-              "add": null,
-              "per": "unit"
-            }
-          ]
-        },
-        "engraving": {
-          "mode": "custom",
-          "enabled": true,
-          "maxLength": 15,
-          "perPiece": false,
-          "price": null,
-          "pricePer": "unit"
-        },
-        "notes": true
+        "label": "",
+        "unit": 105,
+        "pair": 210
       },
-      "pricing": {
-        "mode": "consult",
-        "label": ""
-      }
+      "order": 1
     },
     {
-      "id": "especial-001",
-      "demo": true,
+      "id": "italiana-10mm",
+      "name": "Italiana 10mm",
+      "category": "aliancas",
       "active": true,
       "featured": false,
-      "order": 3,
-      "createdAt": "2026-12-17",
-      "name": "Modelo Especial — Moeda Comemorativa",
-      "category": "especiais",
-      "shortDescription": "Produto de demonstração: peça sob encomenda, sem gravação, com acabamento único.",
-      "description": "PRODUTO DE DEMONSTRAÇÃO. Exemplo de peça sob encomenda: unidade ou par, sem opção de gravação e com um único acabamento disponível. Descrição, fotos e opções reais serão definidas pela empresa.",
+      "demo": false,
+      "createdAt": "2026-12-19",
+      "shortDescription": "Par de aliança italiana ",
+      "description": "Belo par de alianças italiana com 10mm de largura",
       "highlights": [
-        "Sob encomenda",
-        "Acabamento envelhecido"
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar ,só limpar!"
       ],
       "availability": "on-demand",
       "images": [
         {
-          "src": "assets/images/products/demo-modelo-especial-1.webp",
-          "alt": "Anel de moeda comemorativa com acabamento envelhecido (foto ilustrativa)",
-          "width": 1024,
-          "height": 1024,
-          "credit": "Foto ilustrativa: jumpinjimmyjava / Flickr — CC BY 2.0"
+          "src": "assets/images/products/1001370270-egq6.webp",
+          "width": 872,
+          "height": 1600
         }
       ],
-      "specs": [
-        {
-          "label": "Prazo",
-          "value": "Sob consulta (demonstração)"
-        }
-      ],
-      "additionalInfo": "Disponibilidade da moeda confirmada no atendimento.",
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "",
       "options": {
         "allowUnit": true,
         "allowPair": true,
-        "sizes": {
-          "mode": "custom",
-          "list": [
-            {
-              "size": "14",
-              "add": null
-            },
-            {
-              "size": "15",
-              "add": null
-            },
-            {
-              "size": "16",
-              "add": null
-            },
-            {
-              "size": "17",
-              "add": null
-            },
-            {
-              "size": "18",
-              "add": null
-            },
-            {
-              "size": "19",
-              "add": null
-            },
-            {
-              "size": "20",
-              "add": null
-            },
-            {
-              "size": "21",
-              "add": null
-            },
-            {
-              "size": "22",
-              "add": null
-            },
-            {
-              "size": "23",
-              "add": null
-            },
-            {
-              "size": "24",
-              "add": null
-            },
-            {
-              "size": "25",
-              "add": null
-            },
-            {
-              "size": "26",
-              "add": null
-            },
-            {
-              "size": "27",
-              "add": null
-            },
-            {
-              "size": "28",
-              "add": null
-            }
-          ],
-          "allowUnknownSize": false,
-          "addPer": "unit"
-        },
+        "notes": true,
+        "sizes": "default",
+        "widths": "default",
         "finishes": {
-          "mode": "custom",
-          "list": [
-            {
-              "id": "envelhecido",
-              "label": "Envelhecido",
-              "add": null,
-              "per": "unit"
-            }
-          ]
-        },
-        "engraving": {
           "mode": "none"
         },
-        "notes": true
+        "engraving": "default"
       },
       "pricing": {
-        "mode": "consult",
-        "label": ""
-      }
+        "mode": "price",
+        "label": "",
+        "unit": 175,
+        "pair": 350
+      },
+      "order": 2
     }
   ]
 }
