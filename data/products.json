@@ -1,4 +1,185 @@
 {
   "schemaVersion": 1,
-  "products": []
+  "products": [
+    {
+      "id": "alianca-tradicional-4mm",
+      "name": "Aliança Tradicional 4mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Tradicional ",
+      "description": "Par de alianças tradicionais ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189701-yb1h.webp",
+          "width": 1023,
+          "height": 1537
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Alianças de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": "default",
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 1
+    },
+    {
+      "id": "alianca-tradicional-6mm",
+      "name": "Aliança Tradicional 6mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Tradicional ",
+      "description": "Par de alianças tradicionais ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "available",
+      "images": [
+        {
+          "src": "assets/images/products/189719-kcg2.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": "default",
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 2
+    },
+    {
+      "id": "alianca-quadrada-5mm",
+      "name": "Aliança quadrada 5mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "available",
+      "images": [
+        {
+          "src": "assets/images/products/189720-9i3a.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": "default",
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 3
+    },
+    {
+      "id": "alianca-quadrada-4mm",
+      "name": "Aliança quadrada 4mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "available",
+      "images": [
+        {
+          "src": "assets/images/products/189721-h4x0.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": "default",
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 4
+    }
+  ]
 }

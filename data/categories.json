@@ -1,8 +1,29 @@
 {
   "schemaVersion": 1,
   "categories": [
-    { "id": "aliancas", "name": "Alianças", "description": "Alianças feitas a partir de moedas antigas (categoria de demonstração).", "image": null, "active": true, "order": 1 },
-    { "id": "aneis", "name": "Anéis", "description": "Anéis artesanais de moedas (categoria de demonstração).", "image": null, "active": true, "order": 2 },
-    { "id": "especiais", "name": "Modelos especiais", "description": "Peças especiais e comemorativas (categoria de demonstração).", "image": null, "active": true, "order": 3 }
+    {
+      "id": "aliancas",
+      "name": "Alianças",
+      "description": "Alianças feitas a partir de moedas antigas (categoria de demonstração).",
+      "image": null,
+      "active": false,
+      "order": 1
+    },
+    {
+      "id": "aneis",
+      "name": "Anéis",
+      "description": "Anéis artesanais de moedas (categoria de demonstração).",
+      "image": null,
+      "active": false,
+      "order": 2
+    },
+    {
+      "id": "especiais",
+      "name": "Modelos especiais",
+      "description": "Peças especiais e comemorativas (categoria de demonstração).",
+      "image": null,
+      "active": false,
+      "order": 3
+    }
   ]
 }
