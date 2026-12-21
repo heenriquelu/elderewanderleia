@@ -6,7 +6,7 @@
       "name": "Alianças",
       "description": "Alianças feitas a partir de moedas antigas (categoria de demonstração).",
       "image": null,
-      "active": false,
+      "active": true,
       "order": 1
     },
     {
@@ -14,7 +14,7 @@
       "name": "Anéis",
       "description": "Anéis artesanais de moedas (categoria de demonstração).",
       "image": null,
-      "active": false,
+      "active": true,
       "order": 2
     },
     {
@@ -22,7 +22,7 @@
       "name": "Modelos especiais",
       "description": "Peças especiais e comemorativas (categoria de demonstração).",
       "image": null,
-      "active": false,
+      "active": true,
       "order": 3
     }
   ]

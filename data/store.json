@@ -301,107 +301,23 @@
   "productDefaults": {
     "sizes": [
       {
-        "size": "10",
+        "size": "2",
         "add": null
       },
       {
-        "size": "11",
+        "size": "3",
         "add": null
       },
       {
-        "size": "12",
+        "size": "4",
         "add": null
       },
       {
-        "size": "13",
+        "size": "5",
         "add": null
       },
       {
-        "size": "14",
-        "add": null
-      },
-      {
-        "size": "15",
-        "add": null
-      },
-      {
-        "size": "16",
-        "add": null
-      },
-      {
-        "size": "17",
-        "add": null
-      },
-      {
-        "size": "18",
-        "add": null
-      },
-      {
-        "size": "19",
-        "add": null
-      },
-      {
-        "size": "20",
-        "add": null
-      },
-      {
-        "size": "21",
-        "add": null
-      },
-      {
-        "size": "22",
-        "add": null
-      },
-      {
-        "size": "23",
-        "add": null
-      },
-      {
-        "size": "24",
-        "add": null
-      },
-      {
-        "size": "25",
-        "add": null
-      },
-      {
-        "size": "26",
-        "add": null
-      },
-      {
-        "size": "27",
-        "add": null
-      },
-      {
-        "size": "28",
-        "add": null
-      },
-      {
-        "size": "29",
-        "add": null
-      },
-      {
-        "size": "30",
-        "add": null
-      },
-      {
-        "size": "31",
-        "add": null
-      },
-      {
-        "size": "32",
-        "add": null
-      },
-      {
-        "size": "33",
-        "add": null
-      },
-      {
-        "size": "34",
-        "add": null
-      },
-      {
-        "size": "35",
+        "size": "6",
         "add": null
       }
     ],

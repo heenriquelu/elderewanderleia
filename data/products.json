@@ -16,7 +16,7 @@
         "Não enferruja",
         "Se precisar, só limpar"
       ],
-      "availability": "available",
+      "availability": "on-demand",
       "images": [
         {
           "src": "assets/images/products/189719-kcg2.webp",
@@ -32,7 +32,9 @@
         "allowPair": true,
         "notes": true,
         "sizes": "default",
-        "widths": "default",
+        "widths": {
+          "mode": "none"
+        },
         "finishes": {
           "mode": "none"
         },
@@ -77,7 +79,9 @@
         "allowPair": true,
         "notes": true,
         "sizes": "default",
-        "widths": "default",
+        "widths": {
+          "mode": "none"
+        },
         "finishes": {
           "mode": "none"
         },
@@ -106,7 +110,7 @@
         "Não enferruja",
         "Se precisar, só limpar"
       ],
-      "availability": "available",
+      "availability": "on-demand",
       "images": [
         {
           "src": "assets/images/products/189720-9i3a.webp",
@@ -122,7 +126,9 @@
         "allowPair": true,
         "notes": true,
         "sizes": "default",
-        "widths": "default",
+        "widths": {
+          "mode": "none"
+        },
         "finishes": {
           "mode": "none"
         },
@@ -151,7 +157,7 @@
         "Não enferruja",
         "Se precisar, só limpar"
       ],
-      "availability": "available",
+      "availability": "on-demand",
       "images": [
         {
           "src": "assets/images/products/189721-7npi.webp",
@@ -167,7 +173,9 @@
         "allowPair": true,
         "notes": true,
         "sizes": "default",
-        "widths": "default",
+        "widths": {
+          "mode": "none"
+        },
         "finishes": {
           "mode": "none"
         },
@@ -180,6 +188,1679 @@
         "pair": 180
       },
       "order": 4
+    },
+    {
+      "id": "alianca-tradicional-8mm",
+      "name": "Aliança Tradicional 8mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Tradicional ",
+      "description": "Par de alianças tradicionais ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189758-7ryg.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 105,
+        "pair": 210
+      },
+      "order": 5
+    },
+    {
+      "id": "alianca-quadrada-10mm",
+      "name": "Aliança quadrada 10mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada 10mm",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189767-qhm3.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 125,
+        "pair": 250
+      },
+      "order": 6
+    },
+    {
+      "id": "alianca-italiana-10mm",
+      "name": "Aliança Italiana 10mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança italiana ",
+      "description": "Par de alianças italiana ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189768-n5ih.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 175,
+        "pair": 350
+      },
+      "order": 7
+    },
+    {
+      "id": "alianca-quadrada-8mm-com-2-frisos",
+      "name": "Aliança quadrada 8mm com 2 frisos",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189770-2jp4.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 140,
+        "pair": 280
+      },
+      "order": 8
+    },
+    {
+      "id": "alianca-quadrada-9mm-com-2-frisos",
+      "name": "Aliança quadrada 9mm com 2 frisos ",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189771-uy3a.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 160,
+        "pair": 320
+      },
+      "order": 9
+    },
+    {
+      "id": "aliancas-italianas",
+      "name": "Alianças Italianas",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Italiana de 2mm a 6mm",
+      "description": "Par de alianças de 2mm a 6mm",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189786-11y7.webp",
+          "width": 1000,
+          "height": 1600
+        },
+        {
+          "src": "assets/images/products/189772-xql8.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "custom",
+          "list": [
+            {
+              "width": "2",
+              "add": null
+            },
+            {
+              "width": "3",
+              "add": null
+            },
+            {
+              "width": "4",
+              "add": null
+            },
+            {
+              "width": "5",
+              "add": null
+            },
+            {
+              "width": "6",
+              "add": null
+            }
+          ],
+          "addPer": "unit"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 130,
+        "pair": 260
+      },
+      "order": 10
+    },
+    {
+      "id": "alianca-quadrada-7mm",
+      "name": "Aliança quadrada 7mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189773-gxis.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 105,
+        "pair": 210
+      },
+      "order": 11
+    },
+    {
+      "id": "alianca-quadrada-6mm",
+      "name": "Aliança quadrada 6mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189775-6v1u.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 12
+    },
+    {
+      "id": "alianca-quadrada-3mm",
+      "name": "Aliança quadrada 3mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189784-w136.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 13
+    },
+    {
+      "id": "alianca-quadrada-9mm",
+      "name": "Aliança quadrada 9mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189785-yn22.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 125,
+        "pair": 250
+      },
+      "order": 14
+    },
+    {
+      "id": "alianca-quadrada-8mm",
+      "name": "Aliança quadrada 8mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189791-kj1o.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 105,
+        "pair": 210
+      },
+      "order": 15
+    },
+    {
+      "id": "alianca-quadrada-8mm-com-1-friso",
+      "name": "Aliança quadrada 8mm com 1 friso",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189792-ovwj.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 125,
+        "pair": 250
+      },
+      "order": 16
+    },
+    {
+      "id": "alianca-tradicional-7mm",
+      "name": "Aliança Tradicional 7mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Tradicional ",
+      "description": "Par de alianças tradicionais ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189793-4kut.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 105,
+        "pair": 210
+      },
+      "order": 17
+    },
+    {
+      "id": "alianca-tradicional-5mm",
+      "name": "Aliança Tradicional 5mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Tradicional ",
+      "description": "Par de alianças tradicionais ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189794-774o.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 18
+    },
+    {
+      "id": "alianca-tradicional-10mm",
+      "name": "Aliança Tradicional 10mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança Tradicional ",
+      "description": "Par de alianças tradicionais ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189795-w6b5.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 125,
+        "pair": 250
+      },
+      "order": 19
+    },
+    {
+      "id": "alianca-quadrada-6mm-com-2-frisos-e-1-pedrinha-na-feminina",
+      "name": "Aliança quadrada 6mm com 2 frisos e 1 pedrinha na feminina ",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não enferruja",
+        "Não descasca",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189796-1z57.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 135,
+        "pair": 270
+      },
+      "order": 20
+    },
+    {
+      "id": "alianca-quadrada-6mm-com-1-friso",
+      "name": "Aliança quadrada 6mm com 1 friso",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Aliança quadrada ",
+      "description": "Par de alianças quadradas ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189797-z0r2.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Aliança de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": true,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 110,
+        "pair": 220
+      },
+      "order": 21
+    },
+    {
+      "id": "anel-nossa-senhora-aparecida",
+      "name": "Anel nossa senhora Aparecida ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel nossa senhora Aparecida ",
+      "description": "Anel nossa senhora Aparecida ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189800-vl7h.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 22
+    },
+    {
+      "id": "anel-filhos",
+      "name": "Anel filhos",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel filhos ",
+      "description": "Anel filhos ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189799-4k2b.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 23
+    },
+    {
+      "id": "anel-mulher-maravilha",
+      "name": "Anel Mulher Maravilha ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel Mulher Maravilha ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189798-ptbb.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 24
+    },
+    {
+      "id": "anel-de-letra",
+      "name": "Anel de letra ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel de letra ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189766-vf0m.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 25
+    },
+    {
+      "id": "anel-coracao",
+      "name": "Anel coração ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel coração ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189756-v4mn.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 150,
+        "pair": null
+      },
+      "order": 26
+    },
+    {
+      "id": "anel-v",
+      "name": "Anel V",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel V",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189754-3q6p.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 150,
+        "pair": null
+      },
+      "order": 27
+    },
+    {
+      "id": "anel-infinito",
+      "name": "Anel infinito ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel\n",
+      "description": "Anel infinito ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189753-f09c.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 28
+    },
+    {
+      "id": "anel-da-xuxa",
+      "name": "Anel da xuxa",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel da xuxa ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189752-3yxb.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 150,
+        "pair": null
+      },
+      "order": 29
+    },
+    {
+      "id": "anel-borboleta",
+      "name": "Anel Borboleta ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel Borboleta ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189744-zhgu.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 30
+    },
+    {
+      "id": "anel-estrela",
+      "name": "Anel Estrela ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel Estrela ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "available",
+      "images": [
+        {
+          "src": "assets/images/products/189743-vqag.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 31
+    },
+    {
+      "id": "anel-trevo-de-coracao",
+      "name": "Anel trevo de coração ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel trevo de coração ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189742-riy7.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 32
+    },
+    {
+      "id": "anel-solitario",
+      "name": "Anel Solitário ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel Solitário ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189725-z12f.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 120,
+        "pair": null
+      },
+      "order": 33
+    },
+    {
+      "id": "anel-fe",
+      "name": "Anel Fé ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel fé ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189741-uoir.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 34
+    },
+    {
+      "id": "anel-aparador",
+      "name": "Anel aparador ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel aparador ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189727-iur5.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 150,
+        "pair": null
+      },
+      "order": 35
+    },
+    {
+      "id": "anel-solitario-com-mais-pedras",
+      "name": "Anel Solitário com mais pedras ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel Solitário com mais pedras ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189726-91g5.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 150,
+        "pair": null
+      },
+      "order": 36
+    },
+    {
+      "id": "anel-arvore-da-vida",
+      "name": "Anel Árvore da Vida ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel Árvore da Vida ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189724-9tu7.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 37
+    },
+    {
+      "id": "anel-cruzeiro",
+      "name": "Anel Cruzeiro ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel",
+      "description": "Anel Cruzeiro ",
+      "highlights": [
+        "Não descasca",
+        "Não enferruja",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189722-p0k2.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 38
+    },
+    {
+      "id": "anel-atletico-mineiro",
+      "name": "Anel Atlético Mineiro ",
+      "category": "aneis",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Anel ",
+      "description": "Anel Atlético Mineiro ",
+      "highlights": [
+        "Não enferruja",
+        "Não descasca",
+        "Se precisar, só limpar"
+      ],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/189723-aert.webp",
+          "width": 1000,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "Anel de moeda Antiga ",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": {
+          "mode": "none"
+        },
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 180,
+        "pair": null
+      },
+      "order": 39
     }
   ]
 }
