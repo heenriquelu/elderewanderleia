@@ -95,6 +95,47 @@
         "pair": 350
       },
       "order": 2
+    },
+    {
+      "id": "aliancas-quadradas-de-5mm",
+      "name": "Alianças quadradas de 5mm",
+      "category": "aliancas",
+      "active": true,
+      "featured": false,
+      "demo": false,
+      "createdAt": "2026-12-21",
+      "shortDescription": "Lindo par de alianças quadradas de 5mm",
+      "description": "Nao descaca\nNao enferruja\nSe precisar so limpar",
+      "highlights": [],
+      "availability": "on-demand",
+      "images": [
+        {
+          "src": "assets/images/products/screenshot-20261221-125922-whatsappbusin-wuts.webp",
+          "width": 738,
+          "height": 1600
+        }
+      ],
+      "videos": [],
+      "specs": [],
+      "additionalInfo": "",
+      "options": {
+        "allowUnit": true,
+        "allowPair": false,
+        "notes": true,
+        "sizes": "default",
+        "widths": "default",
+        "finishes": {
+          "mode": "none"
+        },
+        "engraving": "default"
+      },
+      "pricing": {
+        "mode": "price",
+        "label": "",
+        "unit": 90,
+        "pair": 180
+      },
+      "order": 3
     }
   ]
 }
