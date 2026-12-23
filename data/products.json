@@ -260,7 +260,7 @@
       "id": "alianca-tradicional-4mm",
       "name": "Aliança Tradicional 4mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -304,8 +304,8 @@
       "order": 2
     },
     {
-      "id": "alianca-quadrada-5mm",
-      "name": "Aliança quadrada 5mm",
+      "id": "alianca-quadrada-de-2mm-a-10mm",
+      "name": "Aliança quadrada de 2mm a 10mm",
       "category": "aliancas",
       "active": true,
       "featured": false,
@@ -321,9 +321,52 @@
       "availability": "on-demand",
       "images": [
         {
+          "src": "assets/images/products/189784-nysr.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 3mm"
+        },
+        {
+          "src": "assets/images/products/189721-5svh.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 4mm"
+        },
+        {
           "src": "assets/images/products/189720-9i3a.webp",
           "width": 1000,
-          "height": 1600
+          "height": 1600,
+          "alt": "Quadrada 5mm"
+        },
+        {
+          "src": "assets/images/products/189775-zrpn.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 6mm "
+        },
+        {
+          "src": "assets/images/products/189773-fup3.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 7mm"
+        },
+        {
+          "src": "assets/images/products/189791-8ga4.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 8mm "
+        },
+        {
+          "src": "assets/images/products/189785-r1cj.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 9mm "
+        },
+        {
+          "src": "assets/images/products/190456-r75t.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Quadrada 10mm"
         }
       ],
       "videos": [],
@@ -333,9 +376,186 @@
         "allowUnit": true,
         "allowPair": true,
         "notes": true,
-        "sizes": "default",
+        "sizes": {
+          "mode": "custom",
+          "list": [
+            {
+              "size": "3",
+              "add": null
+            },
+            {
+              "size": "4",
+              "add": null
+            },
+            {
+              "size": "5",
+              "add": null
+            },
+            {
+              "size": "6",
+              "add": null
+            },
+            {
+              "size": "7",
+              "add": null
+            },
+            {
+              "size": "8",
+              "add": null
+            },
+            {
+              "size": "9",
+              "add": null
+            },
+            {
+              "size": "10",
+              "add": null
+            },
+            {
+              "size": "11",
+              "add": null
+            },
+            {
+              "size": "12",
+              "add": null
+            },
+            {
+              "size": "13",
+              "add": null
+            },
+            {
+              "size": "14",
+              "add": null
+            },
+            {
+              "size": "15",
+              "add": null
+            },
+            {
+              "size": "16",
+              "add": null
+            },
+            {
+              "size": "17",
+              "add": null
+            },
+            {
+              "size": "18",
+              "add": null
+            },
+            {
+              "size": "19",
+              "add": null
+            },
+            {
+              "size": "20",
+              "add": null
+            },
+            {
+              "size": "21",
+              "add": null
+            },
+            {
+              "size": "22",
+              "add": null
+            },
+            {
+              "size": "23",
+              "add": null
+            },
+            {
+              "size": "24",
+              "add": null
+            },
+            {
+              "size": "25",
+              "add": null
+            },
+            {
+              "size": "26",
+              "add": null
+            },
+            {
+              "size": "27",
+              "add": null
+            },
+            {
+              "size": "28",
+              "add": null
+            },
+            {
+              "size": "29",
+              "add": null
+            },
+            {
+              "size": "30",
+              "add": null
+            },
+            {
+              "size": "31",
+              "add": null
+            },
+            {
+              "size": "32",
+              "add": null
+            },
+            {
+              "size": "33",
+              "add": null
+            },
+            {
+              "size": "34",
+              "add": null
+            },
+            {
+              "size": "35",
+              "add": null
+            }
+          ],
+          "allowUnknownSize": true,
+          "addPer": "unit"
+        },
         "widths": {
-          "mode": "none"
+          "mode": "custom",
+          "list": [
+            {
+              "width": "2",
+              "add": null
+            },
+            {
+              "width": "3",
+              "add": null
+            },
+            {
+              "width": "4",
+              "add": null
+            },
+            {
+              "width": "5",
+              "add": null
+            },
+            {
+              "width": "6",
+              "add": null
+            },
+            {
+              "width": "7",
+              "add": 15
+            },
+            {
+              "width": "8",
+              "add": 15
+            },
+            {
+              "width": "9",
+              "add": 35
+            },
+            {
+              "width": "10",
+              "add": 35
+            }
+          ],
+          "addPer": "unit"
         },
         "finishes": {
           "mode": "none"
@@ -354,7 +574,7 @@
       "id": "alianca-quadrada-4mm",
       "name": "Aliança quadrada 4mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -401,7 +621,7 @@
       "id": "alianca-tradicional-8mm",
       "name": "Aliança Tradicional 8mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -448,7 +668,7 @@
       "id": "alianca-quadrada-10mm",
       "name": "Aliança quadrada 10mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -495,7 +715,7 @@
       "id": "alianca-italiana-10mm",
       "name": "Aliança Italiana 10mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -539,8 +759,8 @@
       "order": 7
     },
     {
-      "id": "alianca-quadrada-8mm-com-2-frisos",
-      "name": "Aliança quadrada 8mm com 2 frisos",
+      "id": "alianca-quadrada-de-4mm-a-10mm-com-2-frisos",
+      "name": "Aliança quadrada de 4mm a 10mm com 2 frisos ",
       "category": "aliancas",
       "active": true,
       "featured": false,
@@ -558,7 +778,14 @@
         {
           "src": "assets/images/products/189770-2jp4.webp",
           "width": 1000,
-          "height": 1600
+          "height": 1600,
+          "alt": "Quadrada 8mm 2 frisos "
+        },
+        {
+          "src": "assets/images/products/189771-s7io.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Quadrada 9mm 2 frisos "
         }
       ],
       "videos": [],
@@ -570,7 +797,38 @@
         "notes": true,
         "sizes": "default",
         "widths": {
-          "mode": "none"
+          "mode": "custom",
+          "list": [
+            {
+              "width": "4",
+              "add": null
+            },
+            {
+              "width": "5",
+              "add": null
+            },
+            {
+              "width": "6",
+              "add": null
+            },
+            {
+              "width": "7",
+              "add": 35
+            },
+            {
+              "width": "8",
+              "add": 35
+            },
+            {
+              "width": "9",
+              "add": null
+            },
+            {
+              "width": "10",
+              "add": null
+            }
+          ],
+          "addPer": "unit"
         },
         "finishes": {
           "mode": "none"
@@ -580,8 +838,8 @@
       "pricing": {
         "mode": "price",
         "label": "",
-        "unit": 140,
-        "pair": 280
+        "unit": 125,
+        "pair": 250
       },
       "order": 8
     },
@@ -589,7 +847,7 @@
       "id": "alianca-quadrada-9mm-com-2-frisos",
       "name": "Aliança quadrada 9mm com 2 frisos ",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -633,8 +891,8 @@
       "order": 9
     },
     {
-      "id": "aliancas-italianas",
-      "name": "Alianças Italianas",
+      "id": "alianca-italiana-de-2mm-a-10mm",
+      "name": "Aliança Italiana de 2mm a 10mm ",
       "category": "aliancas",
       "active": true,
       "featured": false,
@@ -658,6 +916,11 @@
           "src": "assets/images/products/189772-xql8.webp",
           "width": 1000,
           "height": 1600
+        },
+        {
+          "src": "assets/images/products/189768-tk18.webp",
+          "width": 1000,
+          "height": 1600
         }
       ],
       "videos": [],
@@ -667,7 +930,145 @@
         "allowUnit": true,
         "allowPair": true,
         "notes": true,
-        "sizes": "default",
+        "sizes": {
+          "mode": "custom",
+          "list": [
+            {
+              "size": "3",
+              "add": null
+            },
+            {
+              "size": "4",
+              "add": null
+            },
+            {
+              "size": "5",
+              "add": null
+            },
+            {
+              "size": "6",
+              "add": null
+            },
+            {
+              "size": "7",
+              "add": null
+            },
+            {
+              "size": "8",
+              "add": null
+            },
+            {
+              "size": "9",
+              "add": null
+            },
+            {
+              "size": "10",
+              "add": null
+            },
+            {
+              "size": "11",
+              "add": null
+            },
+            {
+              "size": "12",
+              "add": null
+            },
+            {
+              "size": "13",
+              "add": null
+            },
+            {
+              "size": "14",
+              "add": null
+            },
+            {
+              "size": "15",
+              "add": null
+            },
+            {
+              "size": "16",
+              "add": null
+            },
+            {
+              "size": "17",
+              "add": null
+            },
+            {
+              "size": "18",
+              "add": null
+            },
+            {
+              "size": "19",
+              "add": null
+            },
+            {
+              "size": "20",
+              "add": null
+            },
+            {
+              "size": "21",
+              "add": null
+            },
+            {
+              "size": "22",
+              "add": null
+            },
+            {
+              "size": "23",
+              "add": null
+            },
+            {
+              "size": "24",
+              "add": null
+            },
+            {
+              "size": "25",
+              "add": null
+            },
+            {
+              "size": "26",
+              "add": null
+            },
+            {
+              "size": "27",
+              "add": null
+            },
+            {
+              "size": "28",
+              "add": null
+            },
+            {
+              "size": "29",
+              "add": null
+            },
+            {
+              "size": "30",
+              "add": null
+            },
+            {
+              "size": "31",
+              "add": null
+            },
+            {
+              "size": "32",
+              "add": null
+            },
+            {
+              "size": "33",
+              "add": null
+            },
+            {
+              "size": "34",
+              "add": null
+            },
+            {
+              "size": "35",
+              "add": null
+            }
+          ],
+          "allowUnknownSize": true,
+          "addPer": "unit"
+        },
         "widths": {
           "mode": "custom",
           "list": [
@@ -690,6 +1091,22 @@
             {
               "width": "6",
               "add": null
+            },
+            {
+              "width": "7",
+              "add": 20
+            },
+            {
+              "width": "8",
+              "add": 20
+            },
+            {
+              "width": "9",
+              "add": 45
+            },
+            {
+              "width": "10",
+              "add": 45
             }
           ],
           "addPer": "unit"
@@ -711,7 +1128,7 @@
       "id": "alianca-quadrada-7mm",
       "name": "Aliança quadrada 7mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -758,7 +1175,7 @@
       "id": "alianca-quadrada-6mm",
       "name": "Aliança quadrada 6mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -805,7 +1222,7 @@
       "id": "alianca-quadrada-3mm",
       "name": "Aliança quadrada 3mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -852,7 +1269,7 @@
       "id": "alianca-quadrada-9mm",
       "name": "Aliança quadrada 9mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -899,7 +1316,7 @@
       "id": "alianca-quadrada-8mm",
       "name": "Aliança quadrada 8mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -943,8 +1360,8 @@
       "order": 15
     },
     {
-      "id": "alianca-quadrada-8mm-com-1-friso",
-      "name": "Aliança quadrada 8mm com 1 friso",
+      "id": "alianca-quadrada-de-2mm-a-10mm-com-1-friso",
+      "name": "Aliança quadrada de 2mm a 10mm com 1 friso",
       "category": "aliancas",
       "active": true,
       "featured": false,
@@ -960,9 +1377,16 @@
       "availability": "on-demand",
       "images": [
         {
+          "src": "assets/images/products/190467-8vnt.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Quadrada 6mm 1 friso "
+        },
+        {
           "src": "assets/images/products/189792-ovwj.webp",
           "width": 1000,
-          "height": 1600
+          "height": 1600,
+          "alt": "Quadrada 8mm 1 friso "
         }
       ],
       "videos": [],
@@ -972,9 +1396,186 @@
         "allowUnit": true,
         "allowPair": true,
         "notes": true,
-        "sizes": "default",
+        "sizes": {
+          "mode": "custom",
+          "list": [
+            {
+              "size": "3",
+              "add": null
+            },
+            {
+              "size": "4",
+              "add": null
+            },
+            {
+              "size": "5",
+              "add": null
+            },
+            {
+              "size": "6",
+              "add": null
+            },
+            {
+              "size": "7",
+              "add": null
+            },
+            {
+              "size": "8",
+              "add": null
+            },
+            {
+              "size": "9",
+              "add": null
+            },
+            {
+              "size": "10",
+              "add": null
+            },
+            {
+              "size": "11",
+              "add": null
+            },
+            {
+              "size": "12",
+              "add": null
+            },
+            {
+              "size": "13",
+              "add": null
+            },
+            {
+              "size": "14",
+              "add": null
+            },
+            {
+              "size": "15",
+              "add": null
+            },
+            {
+              "size": "16",
+              "add": null
+            },
+            {
+              "size": "17",
+              "add": null
+            },
+            {
+              "size": "18",
+              "add": null
+            },
+            {
+              "size": "19",
+              "add": null
+            },
+            {
+              "size": "20",
+              "add": null
+            },
+            {
+              "size": "21",
+              "add": null
+            },
+            {
+              "size": "22",
+              "add": null
+            },
+            {
+              "size": "23",
+              "add": null
+            },
+            {
+              "size": "24",
+              "add": null
+            },
+            {
+              "size": "25",
+              "add": null
+            },
+            {
+              "size": "26",
+              "add": null
+            },
+            {
+              "size": "27",
+              "add": null
+            },
+            {
+              "size": "28",
+              "add": null
+            },
+            {
+              "size": "29",
+              "add": null
+            },
+            {
+              "size": "30",
+              "add": null
+            },
+            {
+              "size": "31",
+              "add": null
+            },
+            {
+              "size": "32",
+              "add": null
+            },
+            {
+              "size": "33",
+              "add": null
+            },
+            {
+              "size": "34",
+              "add": null
+            },
+            {
+              "size": "35",
+              "add": null
+            }
+          ],
+          "allowUnknownSize": true,
+          "addPer": "unit"
+        },
         "widths": {
-          "mode": "none"
+          "mode": "custom",
+          "list": [
+            {
+              "width": "2",
+              "add": null
+            },
+            {
+              "width": "3",
+              "add": null
+            },
+            {
+              "width": "4",
+              "add": null
+            },
+            {
+              "width": "5",
+              "add": null
+            },
+            {
+              "width": "6",
+              "add": null
+            },
+            {
+              "width": "7",
+              "add": 15
+            },
+            {
+              "width": "8",
+              "add": 15
+            },
+            {
+              "width": "9",
+              "add": null
+            },
+            {
+              "width": "10",
+              "add": null
+            }
+          ],
+          "addPer": "unit"
         },
         "finishes": {
           "mode": "none"
@@ -984,8 +1585,8 @@
       "pricing": {
         "mode": "price",
         "label": "",
-        "unit": 125,
-        "pair": 250
+        "unit": 110,
+        "pair": 220
       },
       "order": 16
     },
@@ -993,7 +1594,7 @@
       "id": "alianca-tradicional-7mm",
       "name": "Aliança Tradicional 7mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -1040,7 +1641,7 @@
       "id": "alianca-tradicional-5mm",
       "name": "Aliança Tradicional 5mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -1087,7 +1688,7 @@
       "id": "alianca-tradicional-10mm",
       "name": "Aliança Tradicional 10mm",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
@@ -1181,7 +1782,7 @@
       "id": "alianca-quadrada-6mm-com-1-friso",
       "name": "Aliança quadrada 6mm com 1 friso",
       "category": "aliancas",
-      "active": true,
+      "active": false,
       "featured": false,
       "demo": false,
       "createdAt": "2026-12-21",
