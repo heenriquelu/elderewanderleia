@@ -1,5 +1,5 @@
 /* Carregamento, validação e normalização dos arquivos JSON */
-import { CONFIG, DATA_KEYS } from './config.js';
+import { CONFIG, DATA_KEYS, EXTRAS } from './config.js';
 import { storage, clone, slugify } from './utils.js';
 import { parseVideo } from './video.js';
 import { pendingBlobs } from './media.js';
@@ -226,6 +226,16 @@ function normalizeEngraving(e = {}) {
   };
 }
 
+/* Opcionais (Forro Inox, Pedra brilhante): desligados até serem ativados no painel */
+function normalizeExtra(e) {
+  return {
+    enabled: bool(e?.enabled, false),
+    price: money(e?.price),
+    pricePer: per(e?.pricePer),
+    description: bool(e?.showDescription, true) ? str(e?.description).trim() : '',
+  };
+}
+
 /* Formas de entrega (valem para todos os produtos) */
 function normalizeDelivery(dl = {}) {
   dl = dl || {};
@@ -247,6 +257,7 @@ export function normalizeProductDefaults(d = {}) {
     delivery: normalizeDelivery(d.delivery),
     finishes: normalizeFinishList(d.finishes),
     engraving: normalizeEngraving({ enabled: true, ...(d.engraving || {}) }),
+    ...Object.fromEntries(EXTRAS.map(({ id }) => [id, normalizeExtra(d[id])])),
   };
 }
 
@@ -276,6 +287,11 @@ function resolveOptions(o, defs) {
     widthsAddPer: widthMode === 'default' ? defs.widthsAddPer : per(o.widths?.addPer),
     finishes: finishMode === 'default' ? defs.finishes : finishMode === 'none' ? [] : normalizeFinishList(finishCustom),
     engraving: engMode === 'default' ? defs.engraving : engMode === 'none' ? normalizeEngraving({ enabled: false }) : normalizeEngraving(o.engraving),
+    // opcionais oferecidos neste produto, já com nome, valor e descrição
+    extras: EXTRAS.map(({ id, label }) => {
+      const mode = optionMode(o[id], { allowNone: true });
+      return { id, label, ...(mode === 'default' ? defs[id] : normalizeExtra(mode === 'none' ? null : o[id])) };
+    }).filter((x) => x.enabled),
     notes: bool(o.notes, true),
     delivery: defs.delivery,
     modes: { sizes: sizesMode, widths: widthMode, finishes: finishMode, engraving: engMode },

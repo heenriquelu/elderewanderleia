@@ -2,7 +2,7 @@
    e configurador de personalização. */
 import { CONFIG } from './config.js';
 import { $, $$, h, icon, img, assetUrl, lockScroll, unlockScroll, trapFocus, focusFirst, toast, copyText, clone, prefersReducedMotion, formatCurrency } from './utils.js';
-import { AVAILABILITY_LABEL, UNKNOWN_SIZE, priceDisplay, sizeLabel, addLabel, itemUnitPrice, isPriced } from './order.js';
+import { AVAILABILITY_LABEL, UNKNOWN_SIZE, priceDisplay, sizeLabel, addLabel, itemUnitPrice, isPriced, hasExtra } from './order.js';
 import { addItem, updateItem, openCart } from './cart.js';
 import { whatsappLink } from './whatsapp.js';
 
@@ -148,6 +148,10 @@ function optionsSummary(product) {
   if (o.finishes.length) items.push(h('li', {}, h('strong', {}, 'Acabamentos: '), o.finishes.map((f) => f.label + (addLabel(f.add, product, st) ? ` (${addLabel(f.add, product, st)}${perTxt(f.per)})` : '')).join(', ')));
   const engPrice = addLabel(o.engraving.price, product, st);
   items.push(h('li', {}, h('strong', {}, 'Gravação: '), o.engraving.enabled ? `disponível (até ${o.engraving.maxLength} caracteres${o.allowPair && o.engraving.perPiece ? ', individual por peça' : ''}${engPrice ? `; ${engPrice}${perTxt(o.engraving.pricePer)}` : ''})` : 'não disponível'));
+  o.extras.forEach((x) => {
+    const price = addLabel(x.price, product, st);
+    items.push(h('li', {}, h('strong', {}, `${x.label}: `), `opcional${price ? ` (${price}${perTxt(x.pricePer)})` : ''}`));
+  });
   return h('div', { class: 'options-summary' }, h('h3', {}, 'Opções deste produto'), h('ul', {}, items));
 }
 
@@ -368,7 +372,7 @@ function closeLightbox() {
 /* ---------------------------------------------------------------- configurador */
 function emptyPiece(product) {
   const w = product?.options.widths || [];
-  return { size: '', width: w.length === 1 ? w[0].width : '', engrave: false, engraving: '' };
+  return { size: '', width: w.length === 1 ? w[0].width : '', engrave: false, engraving: '', extras: [] };
 }
 
 function initialState(product, editItem) {
@@ -468,6 +472,7 @@ function configurator(product, editItem) {
             o.widths.map((w) => h('option', { value: w.width, selected: piece.width === w.width }, `${w.width} mm${plus(w.add, o.widthsAddPer) ? ` (${plus(w.add, o.widthsAddPer)})` : ''}`))),
           h('p', { class: 'field__error', id: `err-${wid}` })));
       }
+      o.extras.forEach((x) => card.append(extraField(x, piece, i)));
       if (perPiece()) card.append(engravingFields(`eng-${i}`, piece, 'engrave', 'engraving', `Gravar a aliança ${i + 1}${plus(o.engraving.price, o.engraving.pricePer) ? ` (${plus(o.engraving.price, o.engraving.pricePer)})` : ''}`));
       piecesWrap.append(card);
     });
@@ -525,6 +530,23 @@ function configurator(product, editItem) {
     updatePrice();
   };
 
+  /* Opcional sim/não (Forro Inox, Pedra brilhante), com a descrição embaixo */
+  function extraField(x, piece, i) {
+    const hintId = `extra-${x.id}-${i}-desc`;
+    const price = plus(x.price, x.pricePer);
+    return h('div', { class: 'extra' },
+      h('label', { class: 'switch' },
+        h('input', { type: 'checkbox', role: 'switch', checked: hasExtra(piece, x.id), 'aria-describedby': x.description ? hintId : null, onchange: (e) => {
+          piece.extras = (piece.extras || []).filter((id) => id !== x.id);
+          if (e.target.checked) piece.extras.push(x.id);
+          updatePrice();
+        } }),
+        h('span', { class: 'switch__track', 'aria-hidden': 'true' }),
+        h('span', { class: 'switch__label' }, x.label, price ? ` (${price})` : '',
+          state.pieces.length > 1 ? h('span', { class: 'sr-only' }, ` na aliança ${i + 1}`) : null)),
+      x.description ? h('p', { class: 'extra__desc', id: hintId }, x.description) : null);
+  }
+
   function engravingFields(id, target, flagKey, textKey, label) {
     const max = o.engraving.maxLength;
     const counter = h('span', { class: 'counter', 'aria-live': 'polite' }, `${(target[textKey] || '').length}/${max}`);
@@ -551,9 +573,10 @@ function configurator(product, editItem) {
   function currentPieces() {
     return state.pieces.map((pc) => {
       const width = o.widths.length ? pc.width || '' : '';
-      if (!o.engraving.enabled) return { size: pc.size, width, engrave: false, engraving: '' };
-      if (perPiece()) return { size: pc.size, width, engrave: pc.engrave && !!pc.engraving.trim(), engraving: pc.engrave ? pc.engraving.trim() : '' };
-      return { size: pc.size, width, engrave: state.sharedEngrave, engraving: state.sharedEngrave ? state.sharedEngraving.trim() : '' };
+      const extras = o.extras.filter((x) => hasExtra(pc, x.id)).map((x) => x.id);
+      if (!o.engraving.enabled) return { size: pc.size, width, extras, engrave: false, engraving: '' };
+      if (perPiece()) return { size: pc.size, width, extras, engrave: pc.engrave && !!pc.engraving.trim(), engraving: pc.engrave ? pc.engraving.trim() : '' };
+      return { size: pc.size, width, extras, engrave: state.sharedEngrave, engraving: state.sharedEngrave ? state.sharedEngraving.trim() : '' };
     });
   }
 

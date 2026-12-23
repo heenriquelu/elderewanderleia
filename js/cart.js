@@ -1,7 +1,7 @@
 /* Carrinho de pedidos (lista de solicitações — NÃO é checkout financeiro).
    Cada configuração é uma linha independente: duas alianças iguais com
    numerações diferentes nunca são agrupadas. */
-import { CONFIG } from './config.js';
+import { CONFIG, EXTRAS } from './config.js';
 import { $, h, icon, img, storage, uid, toast, copyText, lockScroll, unlockScroll, trapFocus, formatCurrency, prefersReducedMotion } from './utils.js';
 import { describeItem, cartTotals, itemTotal, buildOrderMessage, typeLabel } from './order.js';
 import { openProduct, stepper } from './product.js';
@@ -39,6 +39,7 @@ function sanitize(raw) {
         width: typeof p?.width === 'string' ? p.width : '',
         engrave: !!p?.engrave,
         engraving: typeof p?.engraving === 'string' ? p.engraving.slice(0, 200) : '',
+        extras: EXTRAS.map((x) => x.id).filter((id) => Array.isArray(p?.extras) && p.extras.includes(id)),
       })),
       engravingShared: !!it.engravingShared,
       delivery: it.delivery === 'pickup' || it.delivery === 'ship' ? it.delivery : '',

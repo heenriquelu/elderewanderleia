@@ -8,7 +8,7 @@
       o token guardado só neste navegador (veja js/github.js).
    4. "Backup" exporta/importa os .json (ou um .zip com todos).
    ========================================================================= */
-import { CONFIG, DATA_KEYS } from './config.js';
+import { CONFIG, DATA_KEYS, EXTRAS } from './config.js';
 import { $, h, icon, storage, clone, slugify, toast, debounce, assetUrl, formatDateTime, normalizeSearch, lockScroll, unlockScroll, formatCurrency } from './utils.js';
 import { loadPublishedData, validateData, detectDataKey, optionMode } from './data.js';
 import { createZip, readZip } from './zip.js';
@@ -1068,7 +1068,7 @@ function editProduct(index) {
       { type: 'checkbox', path: 'options.notes', label: 'Mostrar campo de observações', wide: true },
     ], markDirty)),
     panel('Preço', pricingBox),
-    panel('Numerações, largura, acabamentos e gravação',
+    panel('Numerações, largura, acabamentos, gravação e opcionais',
       h('p', { class: 'afield__hint' }, 'A forma de entrega vale para todos os produtos (configure em Padrões dos produtos → Entrega). Em cada item abaixo escolha “Usar padrão” (segue o que está em Padrões dos produtos — se o padrão mudar, este produto muda junto) ou “Personalizar” (cria uma cópia só deste produto, que você pode alterar à vontade).'),
       optionsBox),
     h('div', { class: 'admin-savebar' },
@@ -1119,7 +1119,7 @@ function pricingEditor(p, markDirty, redraw, refreshOptions) {
   } else {
     parts.push(field(pr, { type: 'number', path: 'unit', label: 'Preço base da unidade (R$)', min: 0, step: '0.01', hint: 'Valor da peça sem acréscimos.' }, () => { markDirty(); refreshOptions(); }));
     parts.push(field(pr, { type: 'number', path: 'pair', label: 'Preço base do par (R$)', min: 0, step: '0.01', hint: 'Vazio = 2× o preço da unidade.' }, markDirty));
-    parts.push(h('p', { class: 'afield__hint afield--wide' }, 'Total do item = preço base + acréscimos da numeração, do acabamento e da gravação (cada um cobrado por unidade ou por par, como estiver configurado). Os acréscimos ficam logo abaixo.'));
+    parts.push(h('p', { class: 'afield__hint afield--wide' }, 'Total do item = preço base + acréscimos da numeração, da largura, do acabamento, da gravação e dos opcionais (cada um cobrado por unidade ou por par, como estiver configurado). Os acréscimos ficam logo abaixo.'));
   }
   return h('div', { class: 'aform' }, parts);
 }
@@ -1145,12 +1145,19 @@ function defaults() {
   if (!Array.isArray(d.widths)) d.widths = [];
   if (d.widthsAddPer !== 'pair') d.widthsAddPer = 'unit';
   d.engraving = { enabled: true, maxLength: 20, perPiece: true, price: null, pricePer: 'unit', ...(d.engraving || {}) };
+  EXTRAS.forEach(({ id }) => { d[id] = editableExtra(d[id], false); });
   d.delivery = d.delivery || {};
   d.delivery.pickup = { enabled: true, label: 'Retirar na loja', description: 'Você retira a peça pronta na nossa loja.', ...(d.delivery.pickup || {}) };
   d.delivery.ship = { enabled: true, label: 'Combinar envio pelo WhatsApp', description: 'Combinamos com você a forma e o valor do envio.', ...(d.delivery.ship || {}) };
   d.finishes.forEach((f) => { if (f.per !== 'pair') f.per = 'unit'; });
   return d;
 }
+
+/* Opcionais (Forro Inox, Pedra brilhante) no formato do editor */
+const editableExtra = (e, enabled) => ({
+  enabled: e?.enabled ?? enabled, price: e?.price ?? null, pricePer: e?.pricePer === 'pair' ? 'pair' : 'unit',
+  showDescription: e?.showDescription !== false, description: e?.description || '',
+});
 
 /* Converte o formato salvo (inclusive o antigo) para o formato do editor */
 function toEditableOptions(o) {
@@ -1171,6 +1178,10 @@ function toEditableOptions(o) {
   const em = optionMode(o.engraving, { allowNone: true });
   out.engraving = em === 'default' ? 'default' : em === 'none' || o.engraving.enabled === false ? { mode: 'none' }
     : { mode: 'custom', enabled: true, maxLength: o.engraving.maxLength || 20, perPiece: o.engraving.perPiece !== false, price: o.engraving.price ?? null, pricePer: o.engraving.pricePer === 'pair' ? 'pair' : 'unit' };
+  EXTRAS.forEach(({ id }) => {
+    const m = optionMode(o[id], { allowNone: true });
+    out[id] = m === 'default' ? 'default' : m === 'none' || o[id].enabled === false ? { mode: 'none' } : { mode: 'custom', ...editableExtra(o[id], true) };
+  });
   return out;
 }
 function toEditablePricing(pr = {}) {
@@ -1275,6 +1286,18 @@ function engravingForm(target, onChange) {
   ], onChange);
 }
 
+function extraForm(target, label, onChange) {
+  return form(target, [
+    { type: 'number', path: 'price', label: `Valor adicional — ${label} (R$)`, min: 0, step: '0.01', placeholder: 'vazio = sem custo' },
+    { type: 'select', path: 'pricePer', label: 'Cobrança do valor adicional', options: [
+      { value: 'unit', label: 'Por unidade — no par, cobra cada aliança escolhida' },
+      { value: 'pair', label: 'Por par — cobra uma vez, mesmo escolhendo nas duas' },
+    ] },
+    { type: 'checkbox', path: 'showDescription', label: 'Exibir a descrição embaixo do campo', wide: true },
+    { type: 'textarea', path: 'description', label: 'Descrição', rows: 2, maxlength: 300, wide: true, hint: 'Texto que o cliente vê embaixo do campo. Vazio = não aparece.' },
+  ], onChange);
+}
+
 /* Resumos (somente leitura) do padrão, mostrados quando o produto usa o padrão */
 function sizesSummary(list, allowUnknown, mode) {
   if (!list.length) return 'Nenhuma numeração cadastrada no padrão.';
@@ -1296,6 +1319,9 @@ function widthsSummary(list, mode) {
 }
 const finishesSummary = (list) => (list.length ? list.map((f) => `${f.label} (${addText(f.add, f.per)})`).join(' · ') : 'Nenhum acabamento cadastrado no padrão.');
 const engravingSummary = (e) => (e.enabled === false ? 'Sem gravação.' : `Até ${e.maxLength} caracteres · ${e.price > 0 ? `${money(e.price)} ${perShort(e.pricePer)}` : 'sem custo'}${e.perPiece ? ' · texto diferente em cada aliança' : ' · mesmo texto no par'}`);
+
+const extraSummary = (e) => (!e.enabled ? 'Desativado no padrão: o campo não aparece neste produto.'
+  : `Ativado · ${e.price > 0 ? `+ ${money(e.price)} ${perShort(e.pricePer)}` : 'sem custo'}${e.showDescription && e.description.trim() ? ` · “${e.description.trim()}”` : ' · sem descrição'}`);
 
 function optionBlock({ title, mode, choices, summary, editor, onMode }) {
   return h('section', { class: `optblock ${mode === 'custom' ? 'is-custom' : ''}` },
@@ -1380,6 +1406,23 @@ function productOptionBlocks(p, markDirty, redraw) {
         h('p', { class: 'afield__hint' }, 'Cópia do padrão — o valor e o limite valem só para este produto.'),
         engravingForm(o.engraving, markDirty)),
     }),
+    ...EXTRAS.map(({ id, label }) => {
+      const mode = o[id] === 'default' ? 'default' : o[id].mode;
+      return optionBlock({
+        title: label, mode,
+        choices: [{ value: 'default', label: 'Usar padrão' }, { value: 'custom', label: 'Personalizar' }, { value: 'none', label: 'Desativar' }],
+        summary: extraSummary(d[id]),
+        onMode: (m) => {
+          if (m === mode) return;
+          if (mode === 'custom' && !leaveCustom(label)) return redraw();
+          o[id] = m === 'default' ? 'default' : m === 'none' ? { mode: 'none' } : { mode: 'custom', ...clone(d[id]), enabled: true };
+          markDirty(); redraw();
+        },
+        editor: () => h('div', { class: 'admin-stack' },
+          h('p', { class: 'afield__hint' }, 'Campo ativado neste produto. O valor e a descrição abaixo valem só para ele.'),
+          extraForm(o[id], label, markDirty)),
+      });
+    }),
   ];
 }
 
@@ -1412,7 +1455,10 @@ function defaultsView() {
         { type: 'text', path: 'delivery.ship.label', label: 'Nome da opção', placeholder: 'Combinar envio pelo WhatsApp' },
         { type: 'text', path: 'delivery.ship.description', label: 'Explicação curta', placeholder: 'Combinamos com você a forma e o valor do envio.' },
       ], changed)),
-    panel('Gravação padrão', count('engraving'), engravingForm(d.engraving, changed)));
+    panel('Gravação padrão', count('engraving'), engravingForm(d.engraving, changed)),
+    ...EXTRAS.map(({ id, label }) => panel(`${label} padrão`, count(id),
+      form(d[id], [{ type: 'checkbox', path: 'enabled', label: `Ativar o campo “${label}” nos produtos que usam o padrão`, wide: true }], changed),
+      extraForm(d[id], label, changed))));
 }
 
 /* ================================================================== CATEGORIAS */

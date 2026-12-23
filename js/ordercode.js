@@ -13,7 +13,7 @@
    Por isso a página também RECALCULA o valor pelo catálogo — mesmo um código
    forjado por alguém técnico não consegue mostrar um preço falso para os
    itens que contém. */
-import { CONFIG } from './config.js';
+import { CONFIG, EXTRAS } from './config.js';
 
 const PREFIX = 'EW-';
 const enc = new TextEncoder();
@@ -42,7 +42,11 @@ function fromB64url(str) {
   return Uint8Array.from(s, (c) => c.charCodeAt(0));
 }
 
-/* Formato compacto: cada item = [id, 'u'|'p', qtd, acabamento, [[aro, gravação, largura]…], gravaçãoÚnica, entrega 'r'|'e'] */
+/* Formato compacto: cada item = [id, 'u'|'p', qtd, acabamento, [[aro, gravação, largura, opcionais?]…], gravaçãoÚnica, entrega 'r'|'e'] */
+/* opcionais = soma de bits na ordem de EXTRAS (1 = Forro Inox, 2 = Pedra brilhante); omitido se nenhum */
+const packExtras = (list = []) => EXTRAS.reduce((bits, x, i) => bits | (list.includes(x.id) ? 1 << i : 0), 0);
+const unpackExtras = (bits = 0) => EXTRAS.filter((_, i) => bits & (1 << i)).map((x) => x.id);
+
 function pack(items, total, customerName) {
   return {
     v: 1,
@@ -54,7 +58,10 @@ function pack(items, total, customerName) {
       it.type === 'pair' ? 'p' : 'u',
       it.quantity,
       it.finish || '',
-      it.pieces.map((pc) => [pc.size, pc.engrave && pc.engraving ? pc.engraving : '', pc.width || '']),
+      it.pieces.map((pc) => {
+        const extras = packExtras(pc.extras);
+        return [pc.size, pc.engrave && pc.engraving ? pc.engraving : '', pc.width || '', ...(extras ? [extras] : [])];
+      }),
       it.engravingShared ? 1 : 0,
       it.delivery === 'pickup' ? 'r' : it.delivery === 'ship' ? 'e' : '',
     ]),
@@ -71,7 +78,7 @@ function unpack(p) {
       type: type === 'p' ? 'pair' : 'unit',
       quantity,
       finish,
-      pieces: pieces.map(([size, engraving, width]) => ({ size, width: width || '', engrave: !!engraving, engraving })),
+      pieces: pieces.map(([size, engraving, width, extras]) => ({ size, width: width || '', engrave: !!engraving, engraving, extras: unpackExtras(extras) })),
       engravingShared: !!shared,
       delivery: delivery === 'r' ? 'pickup' : delivery === 'e' ? 'ship' : '',
     })),

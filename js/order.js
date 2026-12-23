@@ -38,9 +38,11 @@ export function finishLabel(product, finishId) {
    - "consult" → sem preço (mostra pricing.label ou o texto padrão)
    - "price"   → preço base (pricing.unit por unidade; pricing.pair por par,
                  vazio = 2× unidade) + acréscimos: numeração (sizes[].add),
-                 acabamento (finishes[].add) e gravação (engraving.price).
+                 acabamento (finishes[].add), gravação (engraving.price) e
+                 opcionais (extras[].price: Forro Inox, Pedra brilhante).
                  Cada acréscimo é cobrado "por unidade" (no par, 2×) ou
-                 "por par" (1×): sizesAddPer, finishes[].per, engraving.pricePer.
+                 "por par" (1×): sizesAddPer, finishes[].per, engraving.pricePer,
+                 extras[].pricePer.
    Retorna null sempre que o valor não puder ser calculado com segurança. */
 function basePrice(pricing, type) {
   const unit = typeof pricing.unit === 'number' ? pricing.unit : null;
@@ -62,6 +64,7 @@ export function widthAdd(product, width) {
 export function findFinish(product, finishId) {
   return product.options.finishes.find((f) => f.id === finishId);
 }
+export const hasExtra = (piece, id) => !!piece.extras?.includes(id);
 const anySizeAdd = (product) => product.options.sizes.some((s) => s.add > 0);
 
 /* Acréscimo conforme a forma de cobrança:
@@ -81,7 +84,8 @@ export function itemUnitPrice(item, product) {
     + charge(item.pieces.map((pc) => sizeAdd(product, pc.size)), o.sizesAddPer)
     + (o.widths.length ? charge(item.pieces.map((pc) => widthAdd(product, pc.width)), o.widthsAddPer) : 0)
     + charge(item.pieces.map(() => finish?.add || 0), finish?.per)
-    + charge(Array(engraved).fill(o.engraving.price), o.engraving.pricePer);
+    + charge(Array(engraved).fill(o.engraving.price), o.engraving.pricePer)
+    + o.extras.reduce((sum, x) => sum + charge(item.pieces.map((pc) => (hasExtra(pc, x.id) ? x.price : 0)), x.pricePer), 0);
 }
 
 export function itemTotal(item, product) {
@@ -108,7 +112,7 @@ export function priceDisplay(product, settings) {
   const minWidth = o.widths.length ? Math.min(...o.widths.map((x) => x.add || 0)) : 0;
   const finishCost = (pieces) => (o.finishes.length ? Math.min(...o.finishes.map((f) => (f.add || 0) * (f.per === 'pair' ? 1 : pieces))) : 0);
   const extras = (pieces) => minSize * (o.sizesAddPer === 'pair' ? 1 : pieces) + minWidth * (o.widthsAddPer === 'pair' ? 1 : pieces) + finishCost(pieces);
-  const hasVariation = o.sizes.some((s) => s.add > 0) || o.widths.some((w) => w.add > 0) || o.finishes.some((f) => f.add > 0) || (o.engraving.enabled && o.engraving.price > 0);
+  const hasVariation = o.sizes.some((s) => s.add > 0) || o.widths.some((w) => w.add > 0) || o.finishes.some((f) => f.add > 0) || (o.engraving.enabled && o.engraving.price > 0) || o.extras.some((x) => x.price > 0);
   const options = [];
   if (o.allowUnit && typeof p.unit === 'number') options.push({ v: p.unit + extras(1), t: 'un.' });
   if (o.allowPair && basePrice(p, 'pair') !== null) options.push({ v: basePrice(p, 'pair') + extras(2), t: 'o par' });
@@ -143,6 +147,9 @@ export function describeItem(item, product) {
     if (product?.options.widths.length || pc.width) {
       lines.push({ label: item.pieces.length > 1 ? `Largura peça ${i + 1}` : 'Largura', value: widthLabel(pc.width) });
     }
+    (product?.options.extras || []).forEach((x) => {
+      lines.push({ label: item.pieces.length > 1 ? `${x.label} peça ${i + 1}` : x.label, value: hasExtra(pc, x.id) ? 'Sim' : 'Não' });
+    });
     if (product?.options.engraving.enabled && !(shared && i > 0)) {
       const label = item.pieces.length > 1 ? (shared ? 'Gravação (nas duas peças)' : `Gravação peça ${i + 1}`) : 'Gravação';
       lines.push({ label, value: pc.engrave && pc.engraving ? `“${pc.engraving}”` : 'Sem gravação' });

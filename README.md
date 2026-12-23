@@ -226,6 +226,7 @@ vira o link `#produto-<id>`) e ajuste:
 | `options.widths` | largura em mm. Ausente ou `{ "mode": "none" }` = não exibe. `"default"` usa o padrão. `{ "mode": "custom", "list": [{ "width": "4", "add": null }], "addPer": "unit" }` |
 | `options.finishes` | `"default"`, `{ "mode": "none" }` ou `{ "mode": "custom", "list": [{ "id": "polido", "label": "Polido", "add": 30 }] }` |
 | `options.engraving` | `"default"`, `{ "mode": "none" }` ou `{ "mode": "custom", "enabled": true, "maxLength": 20, "perPiece": true, "price": 15 }` |
+| `options.steelLining` / `options.brightStone` | Forro Inox / Pedra brilhante. Ausente ou `"default"` = usa o padrão, `{ "mode": "none" }` ou `{ "mode": "custom", "enabled": true, "price": 40, "pricePer": "unit", "showDescription": true, "description": "" }` |
 | `pricing` | `{ "mode": "consult", "label": "" }` (sem preço) ou `{ "mode": "price", "unit": 300, "pair": 550 }` |
 | `active`, `featured`, `demo` | ativo no site, destaque, selo "Demonstração" |
 
@@ -245,6 +246,13 @@ largura pode ter acréscimo (por unidade ou por par) e o padrão fica em
 **"Exibir o campo Largura"** estiver ligado no cadastro. A largura escolhida vai na mensagem
 do WhatsApp ("Largura peça 1: 4 mm") e aparece na página de conferência.
 
+**Forro Inox e Pedra brilhante:** opcionais que o cliente liga ou desliga em cada aliança.
+O padrão fica em `productDefaults.steelLining` e `productDefaults.brightStone` e vem
+**desativado**: ao ativá-lo em **Painel → Padrões dos produtos**, o campo aparece em todos os
+produtos que usam o padrão. Cada produto também pode personalizar ou desativar o campo. O
+valor adicional é cobrado por unidade ou por par, e a descrição embaixo do campo pode ser
+exibida ou não. A escolha vai na mensagem do WhatsApp e no código de verificação.
+
 **Padrões dos produtos** (`store.json → productDefaults`, ou **Painel → Padrões dos produtos**):
 numerações, acabamentos e gravação usados por todo produto marcado como `"default"`. Mudar o
 padrão muda todos esses produtos de uma vez. No cadastro do produto, “Personalizar” cria uma
@@ -256,8 +264,8 @@ significa sem acréscimo. Cada acréscimo tem uma forma de cobrança:
 - `"pair"` (**por par**): cobra uma vez só. Para numerações, se as duas alianças tiverem
   acréscimo, vale o maior.
 
-A forma de cobrança fica em `sizesAddPer` / `sizes.addPer`, em `finishes[].per` e em
-`engraving.pricePer`.
+A forma de cobrança fica em `sizesAddPer` / `sizes.addPer`, em `finishes[].per`, em
+`engraving.pricePer`, `steelLining.pricePer` e `brightStone.pricePer`.
 
 Total do item = preço base (`unit` ou `pair`; `pair` vazio = 2× `unit`) + acréscimos.
 

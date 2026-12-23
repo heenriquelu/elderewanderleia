@@ -56,5 +56,13 @@ export const CONFIG = {
   verifyPage: 'verificar.html',
 };
 
+/* Opcionais "sim/não" do produto, com valor adicional (escolhidos por aliança).
+   `id` é a chave em options/productDefaults. A ORDEM entra no código de
+   verificação do pedido: acrescente novos no fim e não reordene. */
+export const EXTRAS = [
+  { id: 'steelLining', label: 'Forro Inox' },
+  { id: 'brightStone', label: 'Pedra brilhante' },
+];
+
 /* Nome dos arquivos ao exportar pelo painel (devem coincidir com dataFiles) */
 export const DATA_KEYS = ['store', 'products', 'categories', 'testimonials'];
