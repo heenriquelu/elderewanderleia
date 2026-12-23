@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "products": [
     {
-      "id": "alianca-tradicional-6mm",
-      "name": "Aliança Tradicional 6mm",
+      "id": "alianca-tradicional-de-2mm-a-10mm",
+      "name": "Aliança Tradicional de 2mm a 10mm",
       "category": "aliancas",
       "active": true,
       "featured": false,
@@ -19,9 +19,40 @@
       "availability": "on-demand",
       "images": [
         {
+          "src": "assets/images/products/189701-7g2b.webp",
+          "width": 1023,
+          "height": 1537,
+          "alt": "Tradicional 4mm"
+        },
+        {
+          "src": "assets/images/products/190422-gtio.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Tradicional 5mm "
+        },
+        {
           "src": "assets/images/products/189719-kcg2.webp",
           "width": 1000,
-          "height": 1600
+          "height": 1600,
+          "alt": "Tradicional 6mm"
+        },
+        {
+          "src": "assets/images/products/190255-0vvg.webp",
+          "width": 899,
+          "height": 1599,
+          "alt": "Tradicional 7mm"
+        },
+        {
+          "src": "assets/images/products/189758-x74w.webp",
+          "width": 1000,
+          "height": 1600,
+          "alt": "Tradicional 8mm "
+        },
+        {
+          "src": "assets/images/products/190270-c9kw.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Tradicional 10mm"
         }
       ],
       "videos": [],
@@ -31,9 +62,186 @@
         "allowUnit": true,
         "allowPair": true,
         "notes": true,
-        "sizes": "default",
+        "sizes": {
+          "mode": "custom",
+          "list": [
+            {
+              "size": "3",
+              "add": null
+            },
+            {
+              "size": "4",
+              "add": null
+            },
+            {
+              "size": "5",
+              "add": null
+            },
+            {
+              "size": "6",
+              "add": null
+            },
+            {
+              "size": "7",
+              "add": null
+            },
+            {
+              "size": "8",
+              "add": null
+            },
+            {
+              "size": "9",
+              "add": null
+            },
+            {
+              "size": "10",
+              "add": null
+            },
+            {
+              "size": "11",
+              "add": null
+            },
+            {
+              "size": "12",
+              "add": null
+            },
+            {
+              "size": "13",
+              "add": null
+            },
+            {
+              "size": "14",
+              "add": null
+            },
+            {
+              "size": "15",
+              "add": null
+            },
+            {
+              "size": "16",
+              "add": null
+            },
+            {
+              "size": "17",
+              "add": null
+            },
+            {
+              "size": "18",
+              "add": null
+            },
+            {
+              "size": "19",
+              "add": null
+            },
+            {
+              "size": "20",
+              "add": null
+            },
+            {
+              "size": "21",
+              "add": null
+            },
+            {
+              "size": "22",
+              "add": null
+            },
+            {
+              "size": "23",
+              "add": null
+            },
+            {
+              "size": "24",
+              "add": null
+            },
+            {
+              "size": "25",
+              "add": null
+            },
+            {
+              "size": "26",
+              "add": null
+            },
+            {
+              "size": "27",
+              "add": null
+            },
+            {
+              "size": "28",
+              "add": null
+            },
+            {
+              "size": "29",
+              "add": null
+            },
+            {
+              "size": "30",
+              "add": null
+            },
+            {
+              "size": "31",
+              "add": null
+            },
+            {
+              "size": "32",
+              "add": null
+            },
+            {
+              "size": "33",
+              "add": null
+            },
+            {
+              "size": "34",
+              "add": null
+            },
+            {
+              "size": "35",
+              "add": null
+            }
+          ],
+          "allowUnknownSize": true,
+          "addPer": "unit"
+        },
         "widths": {
-          "mode": "none"
+          "mode": "custom",
+          "list": [
+            {
+              "width": "2",
+              "add": null
+            },
+            {
+              "width": "3",
+              "add": null
+            },
+            {
+              "width": "4",
+              "add": null
+            },
+            {
+              "width": "5",
+              "add": null
+            },
+            {
+              "width": "6",
+              "add": null
+            },
+            {
+              "width": "7",
+              "add": 15
+            },
+            {
+              "width": "8",
+              "add": 15
+            },
+            {
+              "width": "9",
+              "add": 35
+            },
+            {
+              "width": "10",
+              "add": 35
+            }
+          ],
+          "addPer": "unit"
         },
         "finishes": {
           "mode": "none"
@@ -1454,7 +1662,7 @@
         "Não enferruja",
         "Se precisar, só limpar"
       ],
-      "availability": "available",
+      "availability": "on-demand",
       "images": [
         {
           "src": "assets/images/products/189743-vqag.webp",
@@ -1551,8 +1759,8 @@
       "availability": "on-demand",
       "images": [
         {
-          "src": "assets/images/products/img-20261221-wa0004-m6v0.webp",
-          "width": 1200,
+          "src": "assets/images/products/189725-z12f.webp",
+          "width": 1000,
           "height": 1600
         }
       ],
